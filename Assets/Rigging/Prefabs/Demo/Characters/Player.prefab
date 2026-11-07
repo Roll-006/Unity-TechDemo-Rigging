@@ -469,7 +469,7 @@ MonoBehaviour:
       m_Item7:
         transform: {fileID: 0}
         weight: 0
-    m_Offset: {x: 0, y: 0, z: 0}
+    m_Offset: {x: 0, y: 30, z: 0}
     m_MinLimit: -20
     m_MaxLimit: 20
     m_AimAxis: 4
@@ -642,7 +642,7 @@ MonoBehaviour:
       m_Item7:
         transform: {fileID: 0}
         weight: 0
-    m_Offset: {x: 0, y: 0, z: 0}
+    m_Offset: {x: 0, y: 30, z: 0}
     m_MinLimit: -50
     m_MaxLimit: 50
     m_AimAxis: 4
@@ -1812,6 +1812,7 @@ MonoBehaviour:
   aimGunAction: {fileID: -6834717552555626933, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   fireAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   reloadAction: {fileID: 6344066472068238823, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  rootRectTransform: {fileID: 0}
   animator: {fileID: 145777745517364244}
   bulletPool: {fileID: 0}
   hitPointPool: {fileID: 0}

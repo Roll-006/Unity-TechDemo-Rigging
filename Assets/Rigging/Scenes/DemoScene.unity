@@ -626,6 +626,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6587357592118812488, guid: a9955c2d26d031a44817ed22096c969b, type: 3}
   m_PrefabInstance: {fileID: 5024662066388945898}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1270869280 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1381475374630218668, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
+  m_PrefabInstance: {fileID: 4471452984522999940}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1538483050 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4403548486578279788, guid: 3b6b58f333ef9bf4fae769d49daefdac, type: 3}
@@ -1297,6 +1302,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AimCinemachine
       objectReference: {fileID: 0}
+    - target: {fileID: 6020890481046527575, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
+      propertyPath: m_Name
+      value: BodyAimTarget
+      objectReference: {fileID: 0}
     - target: {fileID: 7605767316271300430, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
       propertyPath: shareAxis
       value: 
@@ -1306,7 +1315,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1747496510}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 763712551259097638, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
@@ -1344,7 +1354,7 @@ PrefabInstance:
     - target: {fileID: 5241849588253093215, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
-      objectReference: {fileID: 6846805023582785639}
+      objectReference: {fileID: 1270869280}
     - target: {fileID: 5286044153528273230, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: aimTarget
       value: 
@@ -1412,7 +1422,7 @@ PrefabInstance:
     - target: {fileID: 6205291000739982985, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
-      objectReference: {fileID: 6846805023582785639}
+      objectReference: {fileID: 1270869280}
     - target: {fileID: 6894470543546107092, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1676,11 +1686,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
---- !u!4 &6846805023582785639 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3228277306924953317, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
-  m_PrefabInstance: {fileID: 4471452984522999940}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6878633671204513309
 PrefabInstance:
   m_ObjectHideFlags: 0
