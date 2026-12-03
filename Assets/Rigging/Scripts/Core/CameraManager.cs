@@ -22,28 +22,53 @@ namespace Rigging.Core
         public CinemachineCamera ActiveCinemachine => ActiveBrain?.ActiveVirtualCamera as CinemachineCamera;
         
         private readonly List<CinemachineCamera> _cinemachines = new();
+        private readonly List<CinemachineStateDrivenCamera> _stateDrivenCameras = new();
         
-        public void Push(CinemachineCamera cinemachine)
+        public void PushCinemachine(CinemachineCamera cinemachine)
         {
             if (cinemachine == null) return;
             _cinemachines.Remove(cinemachine);
             _cinemachines.Add(cinemachine);
-            ApplyPriority();
+            ApplyPriorityCinemachine();
         }
 
-        public void Remove(CinemachineCamera cinemachine)
+        public void RemoveCinemachine(CinemachineCamera cinemachine)
         {
             if (cinemachine == null) return;
             if (!_cinemachines.Remove(cinemachine)) return;
             cinemachine.Priority = 0;
-            ApplyPriority();
+            ApplyPriorityCinemachine();
         }
 
-        private void ApplyPriority()
+        private void ApplyPriorityCinemachine()
         {
             for (var i = 0; i < _cinemachines.Count; i++)
             {
                 _cinemachines[i].Priority = i + 1;
+            }
+        }
+        
+        public void PushCinemachineStateDrivenCamera(CinemachineStateDrivenCamera stateDrivenCamera)
+        {
+            if (stateDrivenCamera == null) return;
+            _stateDrivenCameras.Remove(stateDrivenCamera);
+            _stateDrivenCameras.Add(stateDrivenCamera);
+            ApplyPriorityCinemachineStateDrivenCamera();
+        }
+
+        public void RemoveCinemachineStateDrivenCamera(CinemachineStateDrivenCamera stateDrivenCamera)
+        {
+            if (stateDrivenCamera == null) return;
+            if (!_stateDrivenCameras.Remove(stateDrivenCamera)) return;
+            stateDrivenCamera.Priority = 0;
+            ApplyPriorityCinemachineStateDrivenCamera();
+        }
+
+        private void ApplyPriorityCinemachineStateDrivenCamera()
+        {
+            for (var i = 0; i < _stateDrivenCameras.Count; i++)
+            {
+                _stateDrivenCameras[i].Priority = i + 1;
             }
         }
         

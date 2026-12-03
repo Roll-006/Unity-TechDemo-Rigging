@@ -57,20 +57,22 @@ namespace Rigging.Demo.Weapons
             UpdateAimTarget();
         }
 
-        public void Shoot(GameObjectPool bulletPool, RectTransform rootRectTransform, GameObjectPool hitPointPool, List<Collider> ignoreColliders)
+        public bool Shoot(GameObjectPool bulletPool, RectTransform rootRectTransform, GameObjectPool hitPointPool, List<Collider> ignoreColliders)
         {
             var obj = bulletPool.Get();
             
             var bullet = obj.GetComponent<Bullet>();
-            if (bullet == null) return;
+            if (bullet == null) return false;
             var ownable = obj.GetComponent<IOwnable>();
-            if (ownable == null) return;
+            if (ownable == null) return false;
             
             bullet.OnShot(InitialVelocity, Range, rayPivot, ShootDirectionCalculator.CalcShootDirection(ReticleModel, AimTarget.position, rootRectTransform, _weaponRay), bulletPool, ignoreColliders);
             ownable.SetOwner(Owner, _ownerCollider);
             OnEnlargeReticle();
             
             bullet.RecordHitPoint(hitPointPool);
+
+            return true;
         }
 
         public void UpdateAimTarget()

@@ -98,6 +98,7 @@ namespace Rigging.Demo.Characters.Player
         private void Update()
         {
             _isAiming.Value = _isAimingInput && _shootableWeapon != null;
+            
             UpdateReticleSize();
             UpdateAnimatorParameters();
             LayerWeightUpdater.UpdateLayerWeight(animator, _gunLayerIndex, IsActiveLayer(), towardSpeed);
@@ -144,8 +145,10 @@ namespace Rigging.Demo.Characters.Player
             switch (context.phase)
             {
                 case InputActionPhase.Started:
-                    _shootableWeapon.Shoot(bulletPool, rootRectTransform, hitPointPool, _ignoreColliders);
-                    animator.SetTrigger(AnimatorParameters.Shoot);
+                    if (_shootableWeapon.Shoot(bulletPool, rootRectTransform, hitPointPool, _ignoreColliders))
+                    {
+                        animator.SetTrigger(AnimatorParameters.Shoot);
+                    }
                     break;
             }
             
