@@ -701,6 +701,5 @@ MonoBehaviour:
   - {fileID: 7741171476943165042}
   - {fileID: 403802074799358651}
   - {fileID: 693038440975478426}
-  - {fileID: 0}
   - {fileID: 8816116328426220213}
   obstacleColor: {r: 0.7, g: 0.7, b: 0.7, a: 1}

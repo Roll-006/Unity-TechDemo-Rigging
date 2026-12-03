@@ -17,6 +17,7 @@ namespace Rigging.Demo.Characters.Player
         [SerializeField] private Transform leftHandRigHint;
         [SerializeField] private Transform leftHandRigTarget;
         [SerializeField] private List<WeaponBase> testWeapons;
+        [SerializeField] private new Collider collider;
 
         /// <summary>
         /// 装備している武器 (Hierarchy 上には実在していない)
@@ -140,7 +141,7 @@ namespace Rigging.Demo.Characters.Player
             _ownableWeapon = EquippedWeaponInstance.GetComponent<IOwnable>();
             if (_ownableWeapon != null)
             {
-                _ownableWeapon.SetOwner(gameObject);
+                _ownableWeapon.SetOwner(gameObject, collider);
             }
             
             _equippedWeaponInstanceChanged.Value = EquippedWeaponInstance;

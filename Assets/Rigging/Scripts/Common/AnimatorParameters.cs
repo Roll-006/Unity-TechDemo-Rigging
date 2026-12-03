@@ -15,6 +15,7 @@ namespace Rigging.Common
         public static readonly int ExtendArm = Animator.StringToHash("ExtendArm");
         public static readonly int EquipWeapon = Animator.StringToHash("EquipWeapon");
         public static readonly int UnequipWeapon = Animator.StringToHash("UnequipWeapon");
+        public static readonly int Shoot = Animator.StringToHash("Shoot");
         public static readonly int TurnSpeed = Animator.StringToHash("TurnSpeed");
         public static readonly int PlayerMoveDirectionX = Animator.StringToHash("PlayerMoveDirectionX");
         public static readonly int PlayerMoveDirectionZ = Animator.StringToHash("PlayerMoveDirectionZ");

@@ -9,6 +9,6 @@ namespace Rigging.Demo.Items
     {
         public GameObject Owner { get; }
         
-        public void SetOwner(GameObject owner);
+        public void SetOwner(GameObject owner, Collider ownerCollider);
     }
 }

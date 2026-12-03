@@ -6,6 +6,8 @@ namespace Rigging.Demo.Items
 {
     public class Bullet : MonoBehaviour, IOwnable
     {
+        [SerializeField] private new Collider collider;
+        
         public GameObject Owner { get; private set; }
         
         private bool _isReleased;
@@ -59,9 +61,11 @@ namespace Rigging.Demo.Items
             Release();
         }
 
-        public void SetOwner(GameObject owner)
+        public void SetOwner(GameObject owner, Collider ownerCollider)
         {
             Owner = owner;
+            
+            Physics.IgnoreCollision(collider, ownerCollider, true);
         }
 
         /// <summary>

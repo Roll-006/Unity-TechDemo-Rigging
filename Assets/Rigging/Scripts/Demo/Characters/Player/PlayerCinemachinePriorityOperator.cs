@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using R3;
 using Rigging.Core;
 using Unity.Cinemachine;
@@ -12,6 +11,7 @@ namespace Rigging.Demo.Characters.Player
         [SerializeField] private CinemachineCamera sprintCinemachine;
         [SerializeField] private CinemachineCamera crouchCinemachine;
         [SerializeField] private CinemachineCamera aimCinemachine;
+        [SerializeField] private CinemachineCamera shootCinemachine;
         [SerializeField] private Shooter shooter;
         [SerializeField] private PlayerMovement playerMovement;
 
@@ -21,6 +21,7 @@ namespace Rigging.Demo.Characters.Player
             Debugger.ValidateSerializeField(sprintCinemachine, this);
             Debugger.ValidateSerializeField(crouchCinemachine, this);
             Debugger.ValidateSerializeField(aimCinemachine, this);
+            Debugger.ValidateSerializeField(shootCinemachine, this);
             Debugger.ValidateSerializeField(shooter, this);
             Debugger.ValidateSerializeField(playerMovement, this);
         }

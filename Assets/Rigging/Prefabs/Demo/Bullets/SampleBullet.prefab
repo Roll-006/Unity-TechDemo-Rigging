@@ -153,3 +153,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14d63df123494f6081c808ef91aabd6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Rigging::Rigging.Demo.Items.Bullet
+  collider: {fileID: 4524566077084490827}

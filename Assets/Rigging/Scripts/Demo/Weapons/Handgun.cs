@@ -37,6 +37,7 @@ namespace Rigging.Demo.Weapons
         public Sprite Icon => icon;
 
         private Ray _weaponRay;
+        private Collider _ownerCollider;
 
         private void Awake()
         {
@@ -65,7 +66,7 @@ namespace Rigging.Demo.Weapons
             if (ownable == null) return;
             
             bullet.OnShot(InitialVelocity, Range, rayPivot, ShootDirectionCalculator.CalcShootDirection(ReticleModel, AimTarget.position, rootRectTransform, _weaponRay), bulletPool, ignoreColliders);
-            ownable.SetOwner(Owner);
+            ownable.SetOwner(Owner, _ownerCollider);
             OnEnlargeReticle();
             
             bullet.RecordHitPoint(hitPointPool);
@@ -118,9 +119,10 @@ namespace Rigging.Demo.Weapons
             ReticleUpdater.CalcReticleSize(ReticleModel, ReticleEnlargeState);
         }
 
-        public void SetOwner(GameObject owner)
+        public void SetOwner(GameObject owner, Collider ownerCollider)
         {
             Owner = owner;
+            _ownerCollider = ownerCollider;
         }
     }
 }

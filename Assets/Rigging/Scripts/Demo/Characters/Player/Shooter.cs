@@ -145,6 +145,7 @@ namespace Rigging.Demo.Characters.Player
             {
                 case InputActionPhase.Started:
                     _shootableWeapon.Shoot(bulletPool, rootRectTransform, hitPointPool, _ignoreColliders);
+                    animator.SetTrigger(AnimatorParameters.Shoot);
                     break;
             }
             
