@@ -908,8 +908,10 @@ MonoBehaviour:
   initialVelocity: 714
   range: 600
   swayAmount: 1
-  swaySpeed: 2
+  swaySpeed: 1
   rayPivot: {fileID: 6708908309979222767}
+  ammoAmount: 0
+  maxAmmoAmount: 0
   reticleModel:
     ReticleShapeType: 1
     ReticlePrefab: {fileID: 7875297149783155948, guid: a3e4d16ce1ead0742b1efa93eb3b4f33, type: 3}
@@ -917,6 +919,7 @@ MonoBehaviour:
     MiddleSize: 80
     MaxSize: 130
     ObstacleSize: 250
+    ShotEnlargeAmount: 130
     FirstStepEnlargeSpeed: 140
     FirstStepReduceSpeed: 140
     SecondStepEnlargeSpeed: 60

@@ -221,6 +221,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d73cf8d64b264a629c9dab0cf40668c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rigging.Demo.Player.AimTrigger
+  rootGameObject: {fileID: 6894470543546107092}
 --- !u!1 &3104730900675389359
 GameObject:
   m_ObjectHideFlags: 0
@@ -394,6 +395,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d73cf8d64b264a629c9dab0cf40668c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rigging.Demo.Player.AimTrigger
+  rootGameObject: {fileID: 6894470543546107092}
 --- !u!1 &4436461660615779126
 GameObject:
   m_ObjectHideFlags: 0
@@ -467,9 +469,9 @@ MonoBehaviour:
       m_Item7:
         transform: {fileID: 0}
         weight: 0
-    m_Offset: {x: 0, y: 0, z: 0}
-    m_MinLimit: -90
-    m_MaxLimit: 90
+    m_Offset: {x: 0, y: 30, z: 0}
+    m_MinLimit: -20
+    m_MaxLimit: 20
     m_AimAxis: 4
     m_UpAxis: 2
     m_WorldUpType: 0
@@ -479,7 +481,7 @@ MonoBehaviour:
     m_ConstrainedAxes:
       x: 1
       y: 1
-      z: 1
+      z: 0
 --- !u!1 &5068007385669987790
 GameObject:
   m_ObjectHideFlags: 0
@@ -640,9 +642,9 @@ MonoBehaviour:
       m_Item7:
         transform: {fileID: 0}
         weight: 0
-    m_Offset: {x: 0, y: 0, z: 0}
-    m_MinLimit: -180
-    m_MaxLimit: 180
+    m_Offset: {x: 0, y: 30, z: 0}
+    m_MinLimit: -50
+    m_MaxLimit: 50
     m_AimAxis: 4
     m_UpAxis: 2
     m_WorldUpType: 0
@@ -652,7 +654,7 @@ MonoBehaviour:
     m_ConstrainedAxes:
       x: 1
       y: 1
-      z: 1
+      z: 0
 --- !u!1 &6696748144492766937
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,6 +755,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d73cf8d64b264a629c9dab0cf40668c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rigging.Demo.Player.AimTrigger
+  rootGameObject: {fileID: 6894470543546107092}
 --- !u!1 &7088964366328728601
 GameObject:
   m_ObjectHideFlags: 0
@@ -1568,7 +1571,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6894470543546107092}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2d8418b0b9634b1892b0268dd9c2743, type: 3}
   m_Name: 
@@ -1666,7 +1669,7 @@ MonoBehaviour:
   - m_Transform: {fileID: 2990940900379771316}
     m_Style:
       shape: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
-      color: {r: 1, g: 0, b: 0, a: 0.5}
+      color: {r: 1, g: 0, b: 0, a: 0}
       size: 0.2
       position: {x: 0, y: 0, z: 0}
       rotation: {x: 0, y: 0, z: 0}
@@ -1674,7 +1677,7 @@ MonoBehaviour:
   - m_Transform: {fileID: 1782336663607282585}
     m_Style:
       shape: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
-      color: {r: 1, g: 0, b: 0, a: 0.5}
+      color: {r: 1, g: 0, b: 0, a: 0}
       size: 0.2
       position: {x: 0, y: 0, z: 0}
       rotation: {x: 0, y: 0, z: 0}
@@ -1682,7 +1685,7 @@ MonoBehaviour:
   - m_Transform: {fileID: 177836498459457184}
     m_Style:
       shape: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
-      color: {r: 1, g: 0, b: 0, a: 0.5}
+      color: {r: 1, g: 0, b: 0, a: 0}
       size: 0.2
       position: {x: 0, y: 0, z: 0}
       rotation: {x: 0, y: 0, z: 0}
@@ -1747,6 +1750,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Rigging::Rigging.Demo.Characters.IKFootPlacement
   animator: {fileID: 145777745517364244}
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 119
   landingDetector: {fileID: 3013723064189833041}
   distanceFootToGround: 0.11
   maxBodyDownDistance: 0.6
@@ -1805,14 +1811,18 @@ MonoBehaviour:
   playerInput: {fileID: 8653298901011962525}
   aimGunAction: {fileID: -6834717552555626933, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   fireAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  reloadAction: {fileID: 6344066472068238823, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  rootRectTransform: {fileID: 0}
   animator: {fileID: 145777745517364244}
+  bulletPool: {fileID: 0}
+  hitPointPool: {fileID: 0}
   weaponHolder: {fileID: 5286044153528273230}
   playerMovement: {fileID: 8744046751771125862}
   cameraPivotMovement: {fileID: 0}
   gripPivot: {fileID: 634774319089298478}
   aimTrigger: {fileID: 2990940900379771316}
   spine2Pivot: {fileID: 8353929034275076428}
-  aimCameraPivot: {fileID: 6636028573596938164}
+  cameraPivotShareAxis: {fileID: 0}
   towardSpeed: 4
 --- !u!114 &5286044153528273230
 MonoBehaviour:
@@ -1833,8 +1843,7 @@ MonoBehaviour:
   leftHandRigTarget: {fileID: 2898156994616652871}
   testWeapons:
   - {fileID: 1337206358344138825, guid: e6365591cf6eeaf4fa69077be8ed8f4b, type: 3}
-  - {fileID: 7697952953501892584, guid: 04033b9bb843dc144b675f0fd95fd8bf, type: 3}
-  - {fileID: 2820597206791435623, guid: e140677c3c496f443a0796bf9a812e75, type: 3}
+  - {fileID: 4660305470797228281, guid: 5a0b1282c5db10f418b3f97b3f98e926, type: 3}
   - {fileID: 2820597206791435623, guid: e140677c3c496f443a0796bf9a812e75, type: 3}
 --- !u!114 &3380907248941139313
 MonoBehaviour:

@@ -1,4 +1,6 @@
-﻿using R3;
+﻿using System.Collections.Generic;
+using System.Linq;
+using R3;
 using Rigging.Common;
 using Rigging.Core;
 using Rigging.Demo.Reticle;
@@ -13,14 +15,18 @@ namespace Rigging.Demo.Characters.Player
         [SerializeField] private PlayerInput playerInput;
         [SerializeField] private InputActionReference aimGunAction;
         [SerializeField] private InputActionReference fireAction;
+        [SerializeField] private InputActionReference reloadAction;
+        [SerializeField] private RectTransform rootRectTransform;
         [SerializeField] private Animator animator;
+        [SerializeField] private GameObjectPool bulletPool;
+        [SerializeField] private GameObjectPool hitPointPool;
         [SerializeField] private WeaponHolder weaponHolder;
         [SerializeField] private PlayerMovement playerMovement;
         [SerializeField] private CameraPivotMovement cameraPivotMovement;
         [SerializeField] private Transform gripPivot;
         [SerializeField] private Transform aimTrigger;
         [SerializeField] private Transform spine2Pivot;
-        [SerializeField] private Transform aimCameraPivot;
+        [SerializeField] private CameraPivotShareAxis cameraPivotShareAxis;
         [SerializeField] private float towardSpeed;
         
         public ReadOnlyReactiveProperty<bool> IsAiming => _isAiming;
@@ -29,6 +35,7 @@ namespace Rigging.Demo.Characters.Player
         private SwayAimUpdater _swayAimUpdater;
         private IReticleProvider _reticleProvider;
         private IShootable _shootableWeapon;
+        private List<Collider> _ignoreColliders;
         private int _gunLayerIndex;
         private bool _isAimingInput;
 
@@ -37,16 +44,20 @@ namespace Rigging.Demo.Characters.Player
             Debugger.ValidateSerializeField(playerInput, this);
             Debugger.ValidateSerializeField(aimGunAction, this);
             Debugger.ValidateSerializeField(fireAction, this);
+            Debugger.ValidateSerializeField(reloadAction, this);
+            Debugger.ValidateSerializeField(rootRectTransform, this);
             Debugger.ValidateSerializeField(animator, this);
+            Debugger.ValidateSerializeField(bulletPool, this);
             Debugger.ValidateSerializeField(weaponHolder, this);
             Debugger.ValidateSerializeField(playerMovement, this);
             Debugger.ValidateSerializeField(cameraPivotMovement, this);
             Debugger.ValidateSerializeField(gripPivot, this);
             Debugger.ValidateSerializeField(aimTrigger, this);
             Debugger.ValidateSerializeField(spine2Pivot, this);
-            Debugger.ValidateSerializeField(aimCameraPivot, this);
+            Debugger.ValidateSerializeField(cameraPivotShareAxis, this);
 
             _swayAimUpdater = new();
+            _ignoreColliders = GetComponentsInChildren<Collider>().ToList();
             _gunLayerIndex = animator.GetLayerIndex(AnimatorLayers.GunLayer);
         }
         
@@ -87,6 +98,7 @@ namespace Rigging.Demo.Characters.Player
         private void Update()
         {
             _isAiming.Value = _isAimingInput && _shootableWeapon != null;
+            
             UpdateReticleSize();
             UpdateAnimatorParameters();
             LayerWeightUpdater.UpdateLayerWeight(animator, _gunLayerIndex, IsActiveLayer(), towardSpeed);
@@ -94,13 +106,14 @@ namespace Rigging.Demo.Characters.Player
 
         private void LateUpdate()
         {
-            _swayAimUpdater.SwayAim(_shootableWeapon, aimCameraPivot);
+            _swayAimUpdater.SwayAim(_shootableWeapon, cameraPivotShareAxis, IsAiming.CurrentValue);
         }
 
         private void OnActionTriggered(InputAction.CallbackContext context)
         {
             if (OnAimGun(context)) return;
             if (OnFire(context)) return;
+            if (OnReload(context)) return;
         }
 
         private bool OnAimGun(InputAction.CallbackContext context)
@@ -126,6 +139,25 @@ namespace Rigging.Demo.Characters.Player
         private bool OnFire(InputAction.CallbackContext context)
         {
             if (context.action != fireAction.action) return false;
+            if (!IsAiming.CurrentValue) return false;
+            if (_shootableWeapon == null) return false;
+            
+            switch (context.phase)
+            {
+                case InputActionPhase.Started:
+                    if (_shootableWeapon.Shoot(bulletPool, rootRectTransform, hitPointPool, _ignoreColliders))
+                    {
+                        animator.SetTrigger(AnimatorParameters.Shoot);
+                    }
+                    break;
+            }
+            
+            return true;
+        }
+
+        private bool OnReload(InputAction.CallbackContext context)
+        {
+            if (context.action != reloadAction.action) return false;
 
             return true;
         }
@@ -168,18 +200,11 @@ namespace Rigging.Demo.Characters.Player
             
             if (playerMovement.IsMoving || cameraPivotMovement.InputMagnitude > 1f)
             {
-                _reticleProvider.OnEnlargeReticle();
+                _reticleProvider.SetEnlargeState(ReticleEnlargeState.Enlarge);
                 return;
             }
-
-            if (IsAiming.CurrentValue)
-            {
-                _reticleProvider.OnReduceReticle();
-            }
-            else
-            {
-                _reticleProvider.OnStopReticle();
-            }
+            
+            _reticleProvider.SetEnlargeState(IsAiming.CurrentValue ? ReticleEnlargeState.Reduce : ReticleEnlargeState.Stop);
         }
 
         /// <summary>

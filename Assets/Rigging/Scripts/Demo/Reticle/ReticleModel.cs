@@ -48,9 +48,14 @@ namespace Rigging.Demo.Reticle
         public float MaxSize;
         
         /// <summary>
-        /// 障害物に衝突した際のサイズ
+        /// 障害物衝突時レティクルサイズ
         /// </summary>
         public float ObstacleSize;
+
+        /// <summary>
+        /// 射撃時のレティクル拡大量
+        /// </summary>
+        public float ShotEnlargeAmount;
         
         /// <summary>
         /// MinSize -> MiddleSize への拡大速度
