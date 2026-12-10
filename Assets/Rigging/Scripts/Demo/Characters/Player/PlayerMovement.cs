@@ -14,12 +14,9 @@ namespace Rigging.Demo.Characters.Player
         [SerializeField] private Animator animator;
         [SerializeField] private new Rigidbody rigidbody;
         [SerializeField] private float towardSpeed;
+        [SerializeField] private WallStopMovementData wallStopMovementData;
 
-        /// <summary>
-        /// カメラ基準の移動方向
-        /// </summary>
-        public Vector3 MoveDirection { get; private set; }
-        public bool IsMoving => MoveDirection.sqrMagnitude > Mathf.Epsilon;
+        public MoveData MoveData;
         public bool IsSprinting { get; private set; }
         public bool IsCrouching { get; private set; }
 
@@ -129,16 +126,16 @@ namespace Rigging.Demo.Characters.Player
 
             // 入力をカメラ基準のベクトルに変換
             var targetMoveDirection = cameraRight * _inputAxis.x + cameraForward * _inputAxis.y;
-            targetMoveDirection = Vector3.ClampMagnitude(targetMoveDirection, 1f);
+            targetMoveDirection = WallStopMovement.StopMovement(wallStopMovementData, transform, Vector3.ClampMagnitude(targetMoveDirection, 1f));
 
-            MoveDirection = Vector3.MoveTowards(MoveDirection, targetMoveDirection, towardSpeed * Time.deltaTime);
+            MoveData.MoveDirection = Vector3.MoveTowards(MoveData.MoveDirection, targetMoveDirection, towardSpeed * Time.deltaTime);
             
-            _localMoveDirection = transform.InverseTransformDirection(MoveDirection);
+            _localMoveDirection = transform.InverseTransformDirection(MoveData.MoveDirection);
         }
 
         private void UpdateAnimatorParameters()
         {
-            animator.SetBool(AnimatorParameters.IsMoving, IsMoving);
+            animator.SetBool(AnimatorParameters.IsMoving, MoveData.IsMoving);
             animator.SetBool(AnimatorParameters.IsSprinting, IsSprinting);
             animator.SetBool(AnimatorParameters.IsCrouching, IsCrouching);
             animator.SetFloat(AnimatorParameters.PlayerMoveDirectionX, _localMoveDirection.x);

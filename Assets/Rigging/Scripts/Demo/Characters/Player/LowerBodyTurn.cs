@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using Rigging.Core;
+﻿using Rigging.Core;
 using Rigging.Common;
 using UnityEngine;
 
@@ -8,7 +7,6 @@ namespace Rigging.Demo.Characters.Player
     public class LowerBodyTurn : MonoBehaviour
     {
         [SerializeField] private Animator animator;
-        [SerializeField] private PlayerMovement playerMovement;
         [SerializeField] private CameraPivotMovement cameraPivotMovement;
         [SerializeField] private PlayerFacing playerFacing;
         [SerializeField] private float turnSpeedMultiplier;
@@ -16,12 +14,12 @@ namespace Rigging.Demo.Characters.Player
 
         private float TurnSpeed => Mathf.Abs(cameraPivotMovement.Input.x) * turnSpeedMultiplier;
         
+        private MoveData _moveData;
         private int _lowerBodyTurnLayerIndex;
 
         void Awake()
         {
             Debugger.ValidateSerializeField(animator, this);
-            Debugger.ValidateSerializeField(playerMovement, this);
             Debugger.ValidateSerializeField(playerFacing, this);
 
             _lowerBodyTurnLayerIndex = animator.GetLayerIndex(AnimatorLayers.LowerBodyTurnLayer);
@@ -32,6 +30,11 @@ namespace Rigging.Demo.Characters.Player
             UpdateAnimatorParameters();
             LayerWeightUpdater.UpdateLayerWeight(animator, _lowerBodyTurnLayerIndex, IsActiveLayer(), towardSpeed);
         }
+        
+        public void Initialize(MoveData moveData)
+        {
+            _moveData = moveData;
+        }
 
         private void UpdateAnimatorParameters()
         {
@@ -41,7 +44,7 @@ namespace Rigging.Demo.Characters.Player
         
         private bool IsActiveLayer()
         {
-            if (playerMovement.IsMoving) return false;
+            if (_moveData.IsMoving) return false;
             if (!playerFacing.IsSyncCameraForward) return false;
             if (!cameraPivotMovement.IsMoving) return false;
 

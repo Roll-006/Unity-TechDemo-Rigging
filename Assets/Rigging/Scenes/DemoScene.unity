@@ -294,6 +294,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &256743387 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6894470543546107092, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+  m_PrefabInstance: {fileID: 4545392555473253895}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &368725188
 GameObject:
   m_ObjectHideFlags: 0
@@ -1419,7 +1424,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5286044153528273230, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
   m_PrefabInstance: {fileID: 4545392555473253895}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 256743387}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 821c7cfceb439e043bf67b49fe4201d0, type: 3}
@@ -1430,7 +1435,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5322086283071475904, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
   m_PrefabInstance: {fileID: 4545392555473253895}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 256743387}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ead0b5cf34f6a4d4698fde7345645dff, type: 3}
@@ -1543,6 +1548,54 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 145777745517364244, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
   m_PrefabInstance: {fileID: 4545392555473253895}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1965311141 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+  m_PrefabInstance: {fileID: 4545392555473253895}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256743387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84d7e9eac23c640408b7f744beec5397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rigging.PlayerMovement
+--- !u!114 &1965311144 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1552531042066527616, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+  m_PrefabInstance: {fileID: 4545392555473253895}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256743387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 096a8690da7fa21418fd1549f4279da6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Riggin.Demo.Player.LowerBodyTurn
+--- !u!114 &1965311148 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1724535611957470226, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+  m_PrefabInstance: {fileID: 4545392555473253895}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256743387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af82d80a52d332449c4e7af20aa106c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rigging.Player.FacingDirectionCalculator
+--- !u!114 &1965311151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256743387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cbb304ddf6c431ebb09b193787bc967, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rigging::Rigging.Demo.Characters.Player.PlayerSettings
+  playerMovement: {fileID: 1965311141}
+  playerFacing: {fileID: 1965311148}
+  lowerBodyTurn: {fileID: 1965311144}
 --- !u!1001 &2001348818
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1870,11 +1923,8 @@ PrefabInstance:
       propertyPath: m_WarningMessage
       value: "\nBinding warning: Some generic clip(s) animate transforms that are
         already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:LeftHand'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine2'\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:LeftForeArm'\n\tTransform
-        'mixamorig:RightLeg'\n\tTransform 'mixamorig:Spine'\n\tTransform 'mixamorig:LeftHand'\n\tTransform
-        'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine2'\n\tand more ...\n\tFrom
-        animation clip 'Handgun Shoot'"
+        by Humanoid clips.\n\tTransform 'mixamorig:RightLeg'\n\tFrom animation clip
+        'Handgun Shoot'"
       objectReference: {fileID: 0}
     - target: {fileID: 730187583168526991, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: m_Name
@@ -1988,10 +2038,33 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: wallStopMovementData.RayLength
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: wallStopMovementData.RayOffset
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: wallStopMovementData.stopDegrees
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: wallStopMovementData.LayerMask.m_Bits
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851300468419097096, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: layerMask.m_Bits
+      value: 65
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6894470543546107092, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      insertIndex: 7
+      addedObject: {fileID: 1965311151}
   m_SourcePrefab: {fileID: 100100000, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
 --- !u!1001 &5024662066388945898
 PrefabInstance:
