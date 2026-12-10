@@ -1,4 +1,7 @@
-﻿using Rigging.Core;
+﻿using System;
+using System.Collections.Generic;
+using NUnit.Framework;
+using Rigging.Core;
 using Rigging.Common;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,6 +10,7 @@ namespace Rigging.Demo.Characters.Player
 {
     public class PlayerMovement : MonoBehaviour
     {
+        [SerializeField] private bool enableDebug;
         [SerializeField] private PlayerInput playerInput;
         [SerializeField] private InputActionReference moveAction;
         [SerializeField] private InputActionReference sprintAction;
@@ -20,8 +24,11 @@ namespace Rigging.Demo.Characters.Player
         public bool IsSprinting { get; private set; }
         public bool IsCrouching { get; private set; }
 
+        private bool CanStopMovement => _walls.Count > 0;
+        
         private Vector2 _inputAxis;
         private Vector3 _localMoveDirection;
+        private readonly List<Collider> _walls = new();
 
         private void Awake()
         {
@@ -41,6 +48,22 @@ namespace Rigging.Demo.Characters.Player
         private void OnDisable()
         {
             playerInput.onActionTriggered -= OnActionTriggered;
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            if ((wallStopMovementData.LayerMask.value & (1 << collision.gameObject.layer)) != 0)
+            {
+                _walls.Add(collision.collider);
+            }
+        }
+
+        private void OnCollisionExit(Collision collision)
+        {
+            if ((wallStopMovementData.LayerMask.value & (1 << collision.gameObject.layer)) != 0)
+            {
+                _walls.Remove(collision.collider);
+            }
         }
 
         private void Update()
@@ -112,22 +135,16 @@ namespace Rigging.Demo.Characters.Player
 
         private void UpdateMoveDirection()
         {
-            var outputCamera = CameraManager.I.OutputCamera;
-            if (outputCamera == null) return;
-            
-            var cameraTransform = outputCamera.transform;
-
-            var cameraForward = cameraTransform.forward;
-            var cameraRight = cameraTransform.right;
-            cameraForward.y = 0f;
-            cameraRight.y = 0f;
-            cameraForward.Normalize();
-            cameraRight.Normalize();
-
             // 入力をカメラ基準のベクトルに変換
-            var targetMoveDirection = cameraRight * _inputAxis.x + cameraForward * _inputAxis.y;
-            targetMoveDirection = WallStopMovement.StopMovement(wallStopMovementData, transform, Vector3.ClampMagnitude(targetMoveDirection, 1f));
-
+            var cameraManager = CameraManager.I;
+            var targetMoveDirection = cameraManager.ProjectedRight * _inputAxis.x + cameraManager.ProjectedForward * _inputAxis.y;
+            targetMoveDirection = Vector3.ClampMagnitude(targetMoveDirection, 1f);
+            
+            if (CanStopMovement)
+            {
+                WallStopMovement.StopMovement(wallStopMovementData, transform.position, ref targetMoveDirection, enableDebug);
+            }
+            
             MoveData.MoveDirection = Vector3.MoveTowards(MoveData.MoveDirection, targetMoveDirection, towardSpeed * Time.deltaTime);
             
             _localMoveDirection = transform.InverseTransformDirection(MoveData.MoveDirection);

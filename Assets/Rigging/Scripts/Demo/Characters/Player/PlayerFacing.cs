@@ -45,21 +45,11 @@ namespace Rigging.Demo.Characters.Player
 
         private void UpdateFacingDirection()
         {
-            var targetFacingDirection = IsSyncCameraForward ? GetMoveCameraForward() : _moveData.MoveDirection;
+            var targetFacingDirection = IsSyncCameraForward ? CameraManager.I.ProjectedForward : _moveData.MoveDirection;
             if (targetFacingDirection.sqrMagnitude <= Mathf.Epsilon) return;
 
             _currentFacingDirection = Vector3.RotateTowards(_currentFacingDirection, targetFacingDirection, towardSpeed * Time.deltaTime, 0f);
             rigidbody.MoveRotation(Quaternion.LookRotation(_currentFacingDirection, Vector3.up));
-        }
-
-        private Vector3 GetMoveCameraForward()
-        {
-            var outputCamera = CameraManager.I.OutputCamera;
-            if (outputCamera == null) return Vector3.forward;
-            
-            var forward = outputCamera.transform.forward;
-            forward.y = 0f;
-            return forward.normalized;
         }
     }
 }

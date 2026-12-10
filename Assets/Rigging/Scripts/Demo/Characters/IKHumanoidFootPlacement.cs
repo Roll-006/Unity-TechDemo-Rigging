@@ -59,7 +59,7 @@ namespace Rigging.Demo.Characters
             Debugger.ValidateSerializeField(animator, this);
             Debugger.ValidateSerializeField(landingDetector, this);
 
-            _distanceFootToGroundVector = new(0f, distanceFootToGround, 0f);
+            _distanceFootToGroundVector = Vector3.up * distanceFootToGround;
         }
 
         private void Start()

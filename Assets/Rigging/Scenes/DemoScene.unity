@@ -565,6 +565,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ShootCinemachine
       objectReference: {fileID: 0}
+    - target: {fileID: 6505010082740794163, guid: 014ddcff3f67a944e85a15044811b123, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
+      objectReference: {fileID: 0}
     - target: {fileID: 7155154625915901784, guid: 014ddcff3f67a944e85a15044811b123, type: 3}
       propertyPath: ShoulderOffset.x
       value: 0.4
@@ -698,26 +702,18 @@ MonoBehaviour:
     HashOfParent: 756556552
   - Hash: 1048633971
     HashOfParent: -2034694958
-  - Hash: 1865755955
-    HashOfParent: -2034694958
-  - Hash: -19164768
-    HashOfParent: 1865755955
-  - Hash: -2100674330
-    HashOfParent: 1865755955
-  - Hash: -1017254567
-    HashOfParent: 1865755955
-  - Hash: -243250033
-    HashOfParent: 1865755955
-  - Hash: -2138026990
-    HashOfParent: 1865755955
-  - Hash: -1976572572
-    HashOfParent: 1865755955
-  - Hash: -441626844
-    HashOfParent: 1865755955
-  - Hash: -1103989100
-    HashOfParent: 1865755955
   - Hash: 690536293
     HashOfParent: -2034694958
+  - Hash: 1865755955
+    HashOfParent: -2034694958
+  - Hash: -286506885
+    HashOfParent: 1865755955
+  - Hash: -163968732
+    HashOfParent: 1865755955
+  - Hash: 420315415
+    HashOfParent: 1865755955
+  - Hash: 2052800025
+    HashOfParent: 1865755955
   - Hash: 899640415
     HashOfParent: 756556552
   - Hash: 184427551
@@ -904,6 +900,10 @@ PrefabInstance:
       propertyPath: shareAxis
       value: 
       objectReference: {fileID: 1669632652}
+    - target: {fileID: 8652688452777010498, guid: ea567e673ae967542983e79c287be80b, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
+      objectReference: {fileID: 0}
     - target: {fileID: 9018943263535261675, guid: ea567e673ae967542983e79c287be80b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.017
@@ -1036,6 +1036,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 640483580}
     m_Modifications:
+    - target: {fileID: 2701063945435356649, guid: 89e895559e21cea489a3bc853def1b66, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
+      objectReference: {fileID: 0}
     - target: {fileID: 3890163701202562548, guid: 89e895559e21cea489a3bc853def1b66, type: 3}
       propertyPath: shareAxis
       value: 
@@ -1339,6 +1343,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.533
       objectReference: {fileID: 0}
+    - target: {fileID: 7725550455073907413, guid: 1447992f184ba904bb3f650a08e41d9c, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 9215344783491857071, guid: 1447992f184ba904bb3f650a08e41d9c, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.527
@@ -1368,6 +1376,10 @@ PrefabInstance:
     - target: {fileID: 6109120373305866407, guid: 9fa195e2737fcc34aa3b812f12d3a16d, type: 3}
       propertyPath: m_Name
       value: BaseMoveCinemachine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8218873120250891958, guid: 9fa195e2737fcc34aa3b812f12d3a16d, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
       objectReference: {fileID: 0}
     - target: {fileID: 8870401781841148807, guid: 9fa195e2737fcc34aa3b812f12d3a16d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1589,6 +1601,10 @@ PrefabInstance:
     - target: {fileID: 3759435781527166298, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
       propertyPath: m_Name
       value: AimCinemachine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6505010082740794163, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
       objectReference: {fileID: 0}
     - target: {fileID: 7605767316271300430, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
       propertyPath: shareAxis
@@ -1843,6 +1859,10 @@ PrefabInstance:
       propertyPath: orthographic size
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8183912945134066111, guid: cd798d2e1fb0ce941b87001f4b685bd3, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 223
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1940,6 +1960,34 @@ PrefabInstance:
     - target: {fileID: 6894470543546107092, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: wallStopMovementData.Radius
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: wallStopMovementData.CastRadius
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: wallStopMovementData.StopDegrees
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: wallStopMovementData.stopDegrees
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: wallStopMovementData.ContactDistance
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: wallStopMovementData.LayerMask.m_Bits
+      value: 129
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851300468419097096, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: layerMask.m_Bits
+      value: 64
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2243,6 +2291,10 @@ PrefabInstance:
     - target: {fileID: 5935604045441072294, guid: a51446ec6f0738c4183a00fee20e1ddb, type: 3}
       propertyPath: m_Name
       value: ArmBackCinemachine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8364922541202420134, guid: a51446ec6f0738c4183a00fee20e1ddb, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
