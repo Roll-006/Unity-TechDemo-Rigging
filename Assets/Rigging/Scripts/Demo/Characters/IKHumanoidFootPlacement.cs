@@ -7,7 +7,7 @@ using Vector3 = UnityEngine.Vector3;
 namespace Rigging.Demo.Characters
 {
     /// <summary>
-    /// IK の片足情報
+    /// IK の片足首情報
     /// </summary>
     public struct IKOneFootData
     {

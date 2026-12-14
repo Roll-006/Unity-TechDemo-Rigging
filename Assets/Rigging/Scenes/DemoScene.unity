@@ -1885,6 +1885,18 @@ PrefabInstance:
       propertyPath: cameraPivotMovement
       value: 
       objectReference: {fileID: 1669632654}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 1965311135}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: enableDebug
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: layerMask.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
     - target: {fileID: 5241849588253093215, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 

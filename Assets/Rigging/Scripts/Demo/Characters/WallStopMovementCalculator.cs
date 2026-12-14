@@ -14,7 +14,7 @@ namespace Rigging.Demo.Characters
         [Min(0f)] public float StopDegrees;
     }
 
-    public static class WallStopMovement
+    public static class WallStopMovementCalculator
     {
         private const int kMaxIterations = 3;
 
@@ -34,9 +34,7 @@ namespace Rigging.Demo.Characters
                 // 衝突していない場合はそのまま移動
                 if (!Physics.SphereCast(castOrigin, data.CastRadius, normalizedTarget, out var hitInfo, castLength, data.LayerMask, QueryTriggerInteraction.Ignore))
                 {
-                    #if UNITY_EDITOR
                     if (enableDebug) Debug.DrawRay(origin, normalizedTarget * data.RayLength, Color.green);
-                    #endif
                     
                     return;
                 }
@@ -54,16 +52,12 @@ namespace Rigging.Demo.Characters
                 // まだ接触していない壁は無視
                 if (wallDistance > data.ContactDistance)
                 {
-                    #if UNITY_EDITOR
                     if (enableDebug) Debug.DrawRay(origin, normalizedTarget * data.RayLength, Color.yellow);
-                    #endif
                     
                     return;
                 }
 
-                #if UNITY_EDITOR
                 if (enableDebug) Debug.DrawRay(origin, normalizedTarget * data.RayLength, Color.red);
-                #endif
                 
                 // ほぼ正面なら停止させる
                 var diffDegrees = 180f - Vector3.Angle(normalizedTarget, normal);

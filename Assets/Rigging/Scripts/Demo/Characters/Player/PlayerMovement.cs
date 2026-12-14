@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using NUnit.Framework;
+﻿using System.Collections.Generic;
 using Rigging.Core;
 using Rigging.Common;
 using UnityEngine;
@@ -32,6 +30,10 @@ namespace Rigging.Demo.Characters.Player
 
         private void Awake()
         {
+            #if !UNITY_EDITOR
+            enableDebug = false;
+            #endif
+            
             Debugger.ValidateSerializeField(playerInput, this);
             Debugger.ValidateSerializeField(moveAction, this);
             Debugger.ValidateSerializeField(sprintAction, this);
@@ -142,7 +144,7 @@ namespace Rigging.Demo.Characters.Player
             
             if (CanStopMovement)
             {
-                WallStopMovement.StopMovement(wallStopMovementData, transform.position, ref targetMoveDirection, enableDebug);
+                WallStopMovementCalculator.StopMovement(wallStopMovementData, transform.position, ref targetMoveDirection, enableDebug);
             }
             
             MoveData.MoveDirection = Vector3.MoveTowards(MoveData.MoveDirection, targetMoveDirection, towardSpeed * Time.deltaTime);
