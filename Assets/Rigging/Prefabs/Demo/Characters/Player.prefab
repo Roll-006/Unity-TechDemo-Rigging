@@ -1244,10 +1244,16 @@ PrefabInstance:
       addedObject: {fileID: 8851300468419097096}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 4332616264797687807}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 8744046751771125862}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1724535611957470226}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1552531042066527616}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5322086283071475904}
@@ -1263,9 +1269,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8037774683919081872}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1552531042066527616}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4828563178993574136}
@@ -1773,7 +1776,7 @@ MonoBehaviour:
   animator: {fileID: 145777745517364244}
   layerMask:
     serializedVersion: 2
-    m_Bits: 65
+    m_Bits: 64
   landingDetector: {fileID: 3013723064189833041}
   distanceFootToGround: 0.11
   maxBodyDownDistance: 0.6
@@ -1783,6 +1786,18 @@ MonoBehaviour:
   rotateSpeed: 4
   footRayOffset: 1
   toeRayOffset: 1
+--- !u!114 &4332616264797687807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6894470543546107092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b74de6715f994196816f8bbfe2a3d625, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rigging::Rigging.Demo.Characters.IKHumanoidArmPlacementWall
 --- !u!114 &8744046751771125862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1795,6 +1810,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84d7e9eac23c640408b7f744beec5397, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rigging.PlayerMovement
+  enableDebug: 0
   playerInput: {fileID: 8653298901011962525}
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -1804,11 +1820,13 @@ MonoBehaviour:
   towardSpeed: 4
   wallStopMovementData:
     RayOffset: 0.5
+    CastRadius: 0.3
     RayLength: 1
+    ContactDistance: 0.55
     LayerMask:
       serializedVersion: 2
-      m_Bits: 1
-    stopDegrees: 5
+      m_Bits: 129
+    StopDegrees: 10
 --- !u!114 &1724535611957470226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1823,6 +1841,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Rigging.Player.FacingDirectionCalculator
   rigidbody: {fileID: 4410108411832374052}
   towardSpeed: 10
+--- !u!114 &1552531042066527616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6894470543546107092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 096a8690da7fa21418fd1549f4279da6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Riggin.Demo.Player.LowerBodyTurn
+  animator: {fileID: 145777745517364244}
+  cameraPivotMovement: {fileID: 0}
+  playerFacing: {fileID: 1724535611957470226}
+  turnSpeedMultiplier: 0.67
+  towardSpeed: 1
 --- !u!114 &5322086283071475904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1917,23 +1952,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Riggin.Demo.Player.TwoHandedWeaponRigUpdater
   rig: {fileID: 1858193841478837455}
   towardSpeed: 2.5
---- !u!114 &1552531042066527616
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6894470543546107092}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 096a8690da7fa21418fd1549f4279da6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Riggin.Demo.Player.LowerBodyTurn
-  animator: {fileID: 145777745517364244}
-  cameraPivotMovement: {fileID: 0}
-  playerFacing: {fileID: 1724535611957470226}
-  turnSpeedMultiplier: 0.67
-  towardSpeed: 1
 --- !u!114 &4828563178993574136
 MonoBehaviour:
   m_ObjectHideFlags: 0
