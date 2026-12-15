@@ -124,7 +124,7 @@ namespace Rigging.Demo.Characters
         /// <summary>
         /// FootIK を行う。
         /// </summary>
-        /// <param name="ikOneFootData">IK の片足情報</param>
+        /// <param name="ikOneFootData">IK の片足首情報</param>
         private void FootIK(ref IKOneFootData ikOneFootData)
         {
             animator.SetIKPositionWeight(ikOneFootData.IKGoal, ikOneFootData.Weight);

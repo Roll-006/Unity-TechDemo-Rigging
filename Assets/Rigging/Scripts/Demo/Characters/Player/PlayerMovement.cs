@@ -15,18 +15,16 @@ namespace Rigging.Demo.Characters.Player
         [SerializeField] private InputActionReference crouchAction;
         [SerializeField] private Animator animator;
         [SerializeField] private new Rigidbody rigidbody;
+        [SerializeField] private WallTouchDetector _wallTouchDetector;
         [SerializeField] private float towardSpeed;
         [SerializeField] private WallStopMovementData wallStopMovementData;
 
         public MoveData MoveData;
         public bool IsSprinting { get; private set; }
         public bool IsCrouching { get; private set; }
-
-        private bool CanStopMovement => _walls.Count > 0;
         
         private Vector2 _inputAxis;
         private Vector3 _localMoveDirection;
-        private readonly List<Collider> _walls = new();
 
         private void Awake()
         {
@@ -50,22 +48,6 @@ namespace Rigging.Demo.Characters.Player
         private void OnDisable()
         {
             playerInput.onActionTriggered -= OnActionTriggered;
-        }
-
-        private void OnCollisionEnter(Collision collision)
-        {
-            if ((wallStopMovementData.LayerMask.value & (1 << collision.gameObject.layer)) != 0)
-            {
-                _walls.Add(collision.collider);
-            }
-        }
-
-        private void OnCollisionExit(Collision collision)
-        {
-            if ((wallStopMovementData.LayerMask.value & (1 << collision.gameObject.layer)) != 0)
-            {
-                _walls.Remove(collision.collider);
-            }
         }
 
         private void Update()
@@ -142,10 +124,7 @@ namespace Rigging.Demo.Characters.Player
             var targetMoveDirection = cameraManager.ProjectedRight * _inputAxis.x + cameraManager.ProjectedForward * _inputAxis.y;
             targetMoveDirection = Vector3.ClampMagnitude(targetMoveDirection, 1f);
             
-            if (CanStopMovement)
-            {
-                WallStopMovementCalculator.StopMovement(wallStopMovementData, transform.position, ref targetMoveDirection, enableDebug);
-            }
+            if (_wallTouchDetector.IsTouchWall) WallStopMovementCalculator.StopMovement(wallStopMovementData, transform.position, ref targetMoveDirection, enableDebug);
             
             MoveData.MoveDirection = Vector3.MoveTowards(MoveData.MoveDirection, targetMoveDirection, towardSpeed * Time.deltaTime);
             

@@ -74,5 +74,24 @@ namespace Rigging.Common
             var u = 1f - t;
             return u * u * a + 2f * u * t * b + t * t * c;
         }
+        
+        /// <summary>
+        /// 軸の種類からベクトルに変換する。
+        /// </summary>
+        /// <param name="axis">軸の種類</param>
+        /// <returns>ベクトル</returns>
+        public static Vector3 ConvertAxis(Axis axis)
+        {
+            return axis switch
+            {
+                Axis.X => Vector3.right,
+                Axis.NegativeX => Vector3.left,
+                Axis.Y => Vector3.up,
+                Axis.NegativeY => Vector3.down,
+                Axis.Z => Vector3.forward,
+                Axis.NegativeZ => Vector3.back,
+                _ => Vector3.up
+            };
+        }
     }
 }

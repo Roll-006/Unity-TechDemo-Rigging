@@ -7,6 +7,7 @@ namespace Rigging.Demo.Characters.Player
         [SerializeField] private PlayerMovement playerMovement;
         [SerializeField] private PlayerFacing playerFacing;
         [SerializeField] private LowerBodyTurn lowerBodyTurn;
+        [SerializeField] private IKHumanoidHandPlacementWall handPlacementWall;
 
         private readonly MoveData _moveData = new();
         
@@ -15,6 +16,7 @@ namespace Rigging.Demo.Characters.Player
             playerMovement.MoveData = _moveData;
             playerFacing.Initialize(_moveData);
             lowerBodyTurn.Initialize(_moveData);
+            handPlacementWall.Initialize(_moveData);
         }
     }
 }

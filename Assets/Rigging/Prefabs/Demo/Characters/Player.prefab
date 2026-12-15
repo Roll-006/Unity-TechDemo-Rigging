@@ -1744,6 +1744,7 @@ MonoBehaviour:
   playerMovement: {fileID: 8744046751771125862}
   playerFacing: {fileID: 1724535611957470226}
   lowerBodyTurn: {fileID: 1552531042066527616}
+  handPlacementWall: {fileID: 4332616264797687807}
 --- !u!114 &3013723064189833041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1798,6 +1799,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b74de6715f994196816f8bbfe2a3d625, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Rigging::Rigging.Demo.Characters.IKHumanoidArmPlacementWall
+  enableDebug: 1
+  useHand: 0
+  animator: {fileID: 145777745517364244}
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!114 &8744046751771125862
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -17,7 +17,7 @@ namespace Rigging.Demo.Characters
     public static class WallStopMovementCalculator
     {
         private const int kMaxIterations = 3;
-
+        
         public static void StopMovement(WallStopMovementData data, Vector3 position, ref Vector3 targetMoveDirection, bool enableDebug)
         {
             if (targetMoveDirection.sqrMagnitude <= Mathf.Epsilon) return;
@@ -72,6 +72,7 @@ namespace Rigging.Demo.Characters
             }
 
             targetMoveDirection = Vector3.zero;
+            return;
         }
     }
 }
