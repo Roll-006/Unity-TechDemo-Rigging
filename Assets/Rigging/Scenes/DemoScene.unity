@@ -1570,6 +1570,17 @@ MonoBehaviour:
   layerMask:
     serializedVersion: 2
     m_Bits: 129
+--- !u!114 &1965311167 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+  m_PrefabInstance: {fileID: 4545392555473253895}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 147426483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b74de6715f994196816f8bbfe2a3d625, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rigging::Rigging.Demo.Characters.IKHumanoidArmPlacementWall
 --- !u!1001 &2001348818
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1915,7 +1926,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: enableDebug
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: rotateSpeed
@@ -1973,6 +1984,10 @@ PrefabInstance:
       propertyPath: aimTarget
       value: 
       objectReference: {fileID: 565703397}
+    - target: {fileID: 5286044153528273230, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: handPlacementWall
+      value: 
+      objectReference: {fileID: 1965311167}
     - target: {fileID: 5322086283071475904, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: bulletPool
       value: 
@@ -1981,6 +1996,10 @@ PrefabInstance:
       propertyPath: hitPointPool
       value: 
       objectReference: {fileID: 141659547}
+    - target: {fileID: 5322086283071475904, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: handPlacementWall
+      value: 
+      objectReference: {fileID: 1965311167}
     - target: {fileID: 5322086283071475904, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: rootRectTransform
       value: 

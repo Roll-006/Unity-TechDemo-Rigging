@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Rigging.Common;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -19,7 +20,9 @@ namespace Rigging.Demo.Characters
             public readonly AvatarIKGoal IKGoal;
             public readonly int Priority;
             public readonly ArmBoneData ArmBoneData;
-            public bool wasSuccessful;
+            public readonly Dictionary<object, bool> CanIKResources = new();
+            public bool CanIK => CanIKResources.Values.All(x => x);
+            public bool WasSuccessful;
             public Vector3 CurrentHandPosition;
             public Quaternion CurrentHandRotation;
             public RaycastHit HandHitInfo;
@@ -72,16 +75,16 @@ namespace Rigging.Demo.Characters
             {
                 _lastMoveDirection = _moveData.MoveDirection;
                 _currentPlaceTime = 0f;
-                foreach (var hand in _hands) hand.wasSuccessful = false;
+                foreach (var hand in _hands) hand.WasSuccessful = false;
             }
             else if (!wallTouchDetector.IsTouchWall)
             {
                 _currentPlaceTime = 0f;
-                foreach (var hand in _hands) hand.wasSuccessful = false;
+                foreach (var hand in _hands) hand.WasSuccessful = false;
             }
             else if (_currentPlaceTime >= placeTime)
             {
-                foreach (var hand in _hands) hand.wasSuccessful = false;
+                foreach (var hand in _hands) hand.WasSuccessful = false;
             }
             else
             {
@@ -91,7 +94,7 @@ namespace Rigging.Demo.Characters
 
             foreach (var hand in _hands)
             {
-                var targetWeight = hand.wasSuccessful ? 1f : 0f;
+                var targetWeight = hand.WasSuccessful ? 1f : 0f;
                 hand.Weight = Mathf.MoveTowards(hand.Weight, targetWeight, handTowardSpeed * Time.deltaTime);
 
                 animator.SetIKPositionWeight(hand.IKGoal, hand.Weight);
@@ -111,7 +114,7 @@ namespace Rigging.Demo.Characters
 
             foreach (var hand in _hands)
             {
-                if (hand.wasSuccessful)
+                if (hand.WasSuccessful)
                 {
                     Gizmos.DrawWireSphere(hand.CurrentHandPosition, 0.1f);
                 }
@@ -121,6 +124,30 @@ namespace Rigging.Demo.Characters
         public void Initialize(MoveData moveData)
         {
             _moveData = moveData;
+        }
+
+        /// <summary>
+        /// IK を許可するかを設定する。
+        /// </summary>
+        /// <param name="canIK">IK ができるかどうか</param>
+        /// <param name="notifier">通知者</param>
+        public void CanIK(bool canIK, object notifier)
+        {
+            foreach (var hand in _hands) hand.CanIKResources[notifier] = canIK;
+        }
+
+        /// <summary>
+        /// IK を許可するかを設定する。
+        /// </summary>
+        /// <param name="canIK">IK ができるかどうか</param>
+        /// <param name="handIKGoal">設定する手首</param>
+        /// <param name="notifier">通知者</param>
+        public void CanIK(bool canIK, AvatarIKGoal handIKGoal, object notifier)
+        {
+            foreach (var hand in _hands)
+            {
+                if (hand.IKGoal == handIKGoal) hand.CanIKResources[notifier] = canIK;
+            }
         }
         
         private void InitializeIKHandData()
@@ -162,6 +189,12 @@ namespace Rigging.Demo.Characters
         {
             foreach (var hand in _hands)
             {
+                if (!hand.CanIK)
+                {
+                    hand.WasSuccessful = false;
+                    break;
+                }
+                
                 var origin = animator.GetBoneTransform(hand.ArmBoneData.UpperArm).position;
                 var chest = animator.GetBoneTransform(HumanBodyBones.UpperChest);
                 var chestFront = chest.TransformDirection(MathUtility.ConvertAxis(upperChestFront));
@@ -171,14 +204,11 @@ namespace Rigging.Demo.Characters
                     _lastMoveDirection : 
                     Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -validRayDegrees : validRayDegrees, chestUp) * chestFront;
                 
-                hand.wasSuccessful = Physics.Raycast(origin, direction, out hand.HandHitInfo, hand.ArmBoneData.ArmLength, layerMask);
+                hand.WasSuccessful = Physics.Raycast(origin, direction, out hand.HandHitInfo, hand.ArmBoneData.ArmLength, layerMask);
 
-                if (enableDebug)
-                {
-                    Debug.Log($"IKGoal: {hand.IKGoal}, 成功したかどうか: {hand.wasSuccessful}");
-                }
+                if (enableDebug) Debug.Log($"IKGoal: {hand.IKGoal}, 成功したかどうか: {hand.WasSuccessful}");
                 
-                if (hand.wasSuccessful) break;
+                if (hand.WasSuccessful) break;
             }
             
             PlaceHand();
@@ -192,7 +222,7 @@ namespace Rigging.Demo.Characters
         {
             foreach (var hand in _hands)
             {
-                if (hand.wasSuccessful)
+                if (hand.WasSuccessful)
                 {
                     hand.CurrentHandPosition = hand.HandHitInfo.point + hand.HandHitInfo.normal * distanceHandToWall;
                 }
@@ -206,7 +236,7 @@ namespace Rigging.Demo.Characters
         {
             foreach (var hand in _hands)
             {
-                if (hand.wasSuccessful)
+                if (hand.WasSuccessful)
                 {
                     hand.CurrentHandRotation = Quaternion.FromToRotation(transform.up, hand.HandHitInfo.normal) * transform.rotation;
                 }
