@@ -11,5 +11,6 @@ namespace Rigging.Common
         public static readonly int Water = LayerMask.NameToLayer("Water");
         public static readonly int UI = LayerMask.NameToLayer("UI");
         public static readonly int Walkable = LayerMask.NameToLayer("Walkable");
+        public static readonly int Wall = LayerMask.NameToLayer("Wall");
     }
 }

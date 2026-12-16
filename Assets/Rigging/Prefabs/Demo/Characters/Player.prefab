@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 3015298621225371561}
   - component: {fileID: 3142798303033068993}
   m_Layer: 3
-  m_Name: StandCameraPivot
+  m_Name: BaseCameraPivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1122,7 +1122,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       propertyPath: m_WarningMessage
-      value: 
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'mixamorig:RightLeg'\n\tFrom animation clip
+        'Handgun Shoot'"
       objectReference: {fileID: 0}
     - target: {fileID: 6386480451222621022, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       propertyPath: m_Layer
@@ -1232,16 +1235,25 @@ PrefabInstance:
       addedObject: {fileID: 8653298901011962525}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 7794675514960479427}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 3013723064189833041}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8851300468419097096}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 4332616264797687807}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 8744046751771125862}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1724535611957470226}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1552531042066527616}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5322086283071475904}
@@ -1257,9 +1269,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8037774683919081872}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1552531042066527616}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4828563178993574136}
@@ -1571,7 +1580,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6894470543546107092}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2d8418b0b9634b1892b0268dd9c2743, type: 3}
   m_Name: 
@@ -1720,6 +1729,22 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &7794675514960479427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6894470543546107092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cbb304ddf6c431ebb09b193787bc967, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rigging::Rigging.Demo.Characters.Player.PlayerSettings
+  playerMovement: {fileID: 8744046751771125862}
+  playerFacing: {fileID: 1724535611957470226}
+  lowerBodyTurn: {fileID: 1552531042066527616}
+  handPlacementWall: {fileID: 4332616264797687807}
 --- !u!114 &3013723064189833041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1752,7 +1777,7 @@ MonoBehaviour:
   animator: {fileID: 145777745517364244}
   layerMask:
     serializedVersion: 2
-    m_Bits: 119
+    m_Bits: 64
   landingDetector: {fileID: 3013723064189833041}
   distanceFootToGround: 0.11
   maxBodyDownDistance: 0.6
@@ -1762,6 +1787,24 @@ MonoBehaviour:
   rotateSpeed: 4
   footRayOffset: 1
   toeRayOffset: 1
+--- !u!114 &4332616264797687807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6894470543546107092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b74de6715f994196816f8bbfe2a3d625, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rigging::Rigging.Demo.Characters.IKHumanoidArmPlacementWall
+  enableDebug: 1
+  useHand: 0
+  animator: {fileID: 145777745517364244}
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!114 &8744046751771125862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1774,6 +1817,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84d7e9eac23c640408b7f744beec5397, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rigging.PlayerMovement
+  enableDebug: 0
   playerInput: {fileID: 8653298901011962525}
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   sprintAction: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -1781,6 +1825,15 @@ MonoBehaviour:
   animator: {fileID: 145777745517364244}
   rigidbody: {fileID: 4410108411832374052}
   towardSpeed: 4
+  wallStopMovementData:
+    RayOffset: 0.5
+    CastRadius: 0.3
+    RayLength: 1
+    ContactDistance: 0.55
+    LayerMask:
+      serializedVersion: 2
+      m_Bits: 129
+    StopDegrees: 10
 --- !u!114 &1724535611957470226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1793,9 +1846,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5af82d80a52d332449c4e7af20aa106c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rigging.Player.FacingDirectionCalculator
-  playerMovement: {fileID: 8744046751771125862}
   rigidbody: {fileID: 4410108411832374052}
   towardSpeed: 10
+--- !u!114 &1552531042066527616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6894470543546107092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 096a8690da7fa21418fd1549f4279da6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Riggin.Demo.Player.LowerBodyTurn
+  animator: {fileID: 145777745517364244}
+  cameraPivotMovement: {fileID: 0}
+  playerFacing: {fileID: 1724535611957470226}
+  turnSpeedMultiplier: 0.67
+  towardSpeed: 1
 --- !u!114 &5322086283071475904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1845,6 +1914,7 @@ MonoBehaviour:
   - {fileID: 1337206358344138825, guid: e6365591cf6eeaf4fa69077be8ed8f4b, type: 3}
   - {fileID: 4660305470797228281, guid: 5a0b1282c5db10f418b3f97b3f98e926, type: 3}
   - {fileID: 2820597206791435623, guid: e140677c3c496f443a0796bf9a812e75, type: 3}
+  collider: {fileID: 8672207959101505022}
 --- !u!114 &3380907248941139313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1889,27 +1959,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Riggin.Demo.Player.TwoHandedWeaponRigUpdater
   rig: {fileID: 1858193841478837455}
   towardSpeed: 2.5
---- !u!114 &1552531042066527616
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6894470543546107092}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 096a8690da7fa21418fd1549f4279da6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Riggin.Demo.Player.LowerBodyTurn
-  animator: {fileID: 145777745517364244}
-  playerMovement: {fileID: 8744046751771125862}
-  cameraPivotMovements:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  playerFacing: {fileID: 1724535611957470226}
-  turnSpeedMultiplier: 0.67
-  towardSpeed: 1
 --- !u!114 &4828563178993574136
 MonoBehaviour:
   m_ObjectHideFlags: 0

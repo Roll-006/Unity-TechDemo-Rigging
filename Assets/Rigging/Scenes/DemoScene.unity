@@ -167,6 +167,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &147426483 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6894470543546107092, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+  m_PrefabInstance: {fileID: 4545392555473253895}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &243284839
 GameObject:
   m_ObjectHideFlags: 0
@@ -565,6 +570,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ShootCinemachine
       objectReference: {fileID: 0}
+    - target: {fileID: 6505010082740794163, guid: 014ddcff3f67a944e85a15044811b123, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
+      objectReference: {fileID: 0}
     - target: {fileID: 7155154625915901784, guid: 014ddcff3f67a944e85a15044811b123, type: 3}
       propertyPath: ShoulderOffset.x
       value: 0.4
@@ -698,26 +707,18 @@ MonoBehaviour:
     HashOfParent: 756556552
   - Hash: 1048633971
     HashOfParent: -2034694958
-  - Hash: 1865755955
-    HashOfParent: -2034694958
-  - Hash: -19164768
-    HashOfParent: 1865755955
-  - Hash: -2100674330
-    HashOfParent: 1865755955
-  - Hash: -1017254567
-    HashOfParent: 1865755955
-  - Hash: -243250033
-    HashOfParent: 1865755955
-  - Hash: -2138026990
-    HashOfParent: 1865755955
-  - Hash: -1976572572
-    HashOfParent: 1865755955
-  - Hash: -441626844
-    HashOfParent: 1865755955
-  - Hash: -1103989100
-    HashOfParent: 1865755955
   - Hash: 690536293
     HashOfParent: -2034694958
+  - Hash: 1865755955
+    HashOfParent: -2034694958
+  - Hash: -286506885
+    HashOfParent: 1865755955
+  - Hash: -163968732
+    HashOfParent: 1865755955
+  - Hash: 420315415
+    HashOfParent: 1865755955
+  - Hash: 2052800025
+    HashOfParent: 1865755955
   - Hash: 899640415
     HashOfParent: 756556552
   - Hash: 184427551
@@ -904,6 +905,10 @@ PrefabInstance:
       propertyPath: shareAxis
       value: 
       objectReference: {fileID: 1669632652}
+    - target: {fileID: 8652688452777010498, guid: ea567e673ae967542983e79c287be80b, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
+      objectReference: {fileID: 0}
     - target: {fileID: 9018943263535261675, guid: ea567e673ae967542983e79c287be80b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.017
@@ -1036,6 +1041,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 640483580}
     m_Modifications:
+    - target: {fileID: 2701063945435356649, guid: 89e895559e21cea489a3bc853def1b66, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
+      objectReference: {fileID: 0}
     - target: {fileID: 3890163701202562548, guid: 89e895559e21cea489a3bc853def1b66, type: 3}
       propertyPath: shareAxis
       value: 
@@ -1339,6 +1348,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.533
       objectReference: {fileID: 0}
+    - target: {fileID: 7725550455073907413, guid: 1447992f184ba904bb3f650a08e41d9c, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 9215344783491857071, guid: 1447992f184ba904bb3f650a08e41d9c, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.527
@@ -1368,6 +1381,10 @@ PrefabInstance:
     - target: {fileID: 6109120373305866407, guid: 9fa195e2737fcc34aa3b812f12d3a16d, type: 3}
       propertyPath: m_Name
       value: BaseMoveCinemachine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8218873120250891958, guid: 9fa195e2737fcc34aa3b812f12d3a16d, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
       objectReference: {fileID: 0}
     - target: {fileID: 8870401781841148807, guid: 9fa195e2737fcc34aa3b812f12d3a16d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1419,7 +1436,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5286044153528273230, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
   m_PrefabInstance: {fileID: 4545392555473253895}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 147426483}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 821c7cfceb439e043bf67b49fe4201d0, type: 3}
@@ -1430,17 +1447,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5322086283071475904, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
   m_PrefabInstance: {fileID: 4545392555473253895}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 147426483}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ead0b5cf34f6a4d4698fde7345645dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shooter
---- !u!136 &1856760831 stripped
-CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 8672207959101505022, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
-  m_PrefabInstance: {fileID: 4545392555473253895}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1915719471
 GameObject:
   m_ObjectHideFlags: 0
@@ -1543,6 +1555,21 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 145777745517364244, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
   m_PrefabInstance: {fileID: 4545392555473253895}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1965311153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 147426483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9df7763e746d484c9dd141ea185254e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rigging::Rigging.Demo.Characters.WallTouchDetector
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 129
 --- !u!1001 &2001348818
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1594,6 +1621,10 @@ PrefabInstance:
     - target: {fileID: 3759435781527166298, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
       propertyPath: m_Name
       value: AimCinemachine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6505010082740794163, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
       objectReference: {fileID: 0}
     - target: {fileID: 7605767316271300430, guid: e97e2e7a39f786c43ba96ba5a9871b7c, type: 3}
       propertyPath: shareAxis
@@ -1848,6 +1879,10 @@ PrefabInstance:
       propertyPath: orthographic size
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8183912945134066111, guid: cd798d2e1fb0ce941b87001f4b685bd3, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 223
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1866,48 +1901,74 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 145777745517364244, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
-      propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:LeftHand'\n\tTransform 'mixamorig:Spine1'\n\tTransform
-        'mixamorig:Spine2'\n\tTransform 'mixamorig:LeftArm'\n\tTransform 'mixamorig:LeftForeArm'\n\tTransform
-        'mixamorig:RightLeg'\n\tTransform 'mixamorig:Spine'\n\tTransform 'mixamorig:LeftHand'\n\tTransform
-        'mixamorig:Spine1'\n\tTransform 'mixamorig:Spine2'\n\tand more ...\n\tFrom
-        animation clip 'Handgun Shoot'"
-      objectReference: {fileID: 0}
-    - target: {fileID: 730187583168526991, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
-      propertyPath: m_Name
-      value: BaseCameraPivot
-      objectReference: {fileID: 0}
     - target: {fileID: 1552531042066527616, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: cameraPivotMovement
       value: 
       objectReference: {fileID: 1669632654}
-    - target: {fileID: 1552531042066527616, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
-      propertyPath: cameraPivotMovements.Array.size
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: useHand
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1552531042066527616, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
-      propertyPath: 'cameraPivotMovements.Array.data[0]'
-      value: 
-      objectReference: {fileID: 1669632654}
-    - target: {fileID: 1552531042066527616, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
-      propertyPath: 'cameraPivotMovements.Array.data[1]'
-      value: 
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: placeTime
+      value: 0.8
       objectReference: {fileID: 0}
-    - target: {fileID: 1552531042066527616, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
-      propertyPath: 'cameraPivotMovements.Array.data[2]'
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: enableDebug
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: rotateSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: upperChestUp
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: handSmoothTime
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: handTowardSpeed
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: upperChestFront
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: validRayDegrees
+      value: 85
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: layerMask.m_Bits
+      value: 129
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: leftHandPriority
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: rightHandPriority
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: wallTouchDetector
       value: 
+      objectReference: {fileID: 1965311153}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: _wallTouchDetector
+      value: 
+      objectReference: {fileID: 1965311153}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: distanceHandToWall
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 5241849588253093215, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
       objectReference: {fileID: 797590737}
-    - target: {fileID: 5286044153528273230, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
-      propertyPath: collider
-      value: 
-      objectReference: {fileID: 1856760831}
     - target: {fileID: 5286044153528273230, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: aimTarget
       value: 
@@ -1972,10 +2033,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6142588371188399168, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6205291000739982985, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
@@ -1984,14 +2041,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 8672207959101505022, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+    - target: {fileID: 7216404008027395172, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8744046751771125862, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: _wallTouchDetector
+      value: 
+      objectReference: {fileID: 1965311153}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6894470543546107092, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      insertIndex: 9
+      addedObject: {fileID: 1965311153}
   m_SourcePrefab: {fileID: 100100000, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
 --- !u!1001 &5024662066388945898
 PrefabInstance:
@@ -2290,6 +2354,10 @@ PrefabInstance:
     - target: {fileID: 5935604045441072294, guid: a51446ec6f0738c4183a00fee20e1ddb, type: 3}
       propertyPath: m_Name
       value: ArmBackCinemachine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8364922541202420134, guid: a51446ec6f0738c4183a00fee20e1ddb, type: 3}
+      propertyPath: CollideAgainst.m_Bits
+      value: 193
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

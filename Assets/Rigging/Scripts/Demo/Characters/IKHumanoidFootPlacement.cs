@@ -7,7 +7,7 @@ using Vector3 = UnityEngine.Vector3;
 namespace Rigging.Demo.Characters
 {
     /// <summary>
-    /// IK の片足情報
+    /// IK の片足首情報
     /// </summary>
     public struct IKOneFootData
     {
@@ -59,7 +59,7 @@ namespace Rigging.Demo.Characters
             Debugger.ValidateSerializeField(animator, this);
             Debugger.ValidateSerializeField(landingDetector, this);
 
-            _distanceFootToGroundVector = new Vector3(0f, distanceFootToGround, 0f);
+            _distanceFootToGroundVector = Vector3.up * distanceFootToGround;
         }
 
         private void Start()
@@ -124,7 +124,7 @@ namespace Rigging.Demo.Characters
         /// <summary>
         /// FootIK を行う。
         /// </summary>
-        /// <param name="ikOneFootData">IK の片足情報</param>
+        /// <param name="ikOneFootData">IK の片足首情報</param>
         private void FootIK(ref IKOneFootData ikOneFootData)
         {
             animator.SetIKPositionWeight(ikOneFootData.IKGoal, ikOneFootData.Weight);
@@ -161,7 +161,7 @@ namespace Rigging.Demo.Characters
         /// <summary>
         /// つま先が地面にめり込んでいるかどうか。
         /// </summary>
-        /// <param name="ikOneFootData">IK の片足情報</param>
+        /// <param name="ikOneFootData">IK の片足首情報</param>
         /// <param name="hitInfo">足首の光線衝突情報</param>
         /// <returns>true: めり込んでいる, false: めり込んでいない</returns>
         private bool IsToePenetrating(IKOneFootData ikOneFootData, out RaycastHit hitInfo)
@@ -222,7 +222,7 @@ namespace Rigging.Demo.Characters
         /// 胴体を下げるために必要な距離を取得する。
         /// </summary>
         /// <param name="upperLeg">太もものボーン</param>
-        /// <param name="ikOneFootData">IK の片足情報</param>
+        /// <param name="ikOneFootData">IK の片足首情報</param>
         /// <returns>胴体を下げる距離</returns>
         private float GetRequiredBodyDownDistance(HumanBodyBones upperLeg, IKOneFootData ikOneFootData)
         {
@@ -255,7 +255,7 @@ namespace Rigging.Demo.Characters
         /// <summary>
         /// 足首を設置する。
         /// </summary>
-        /// <param name="ikOneFootData">IK の片足情報</param>
+        /// <param name="ikOneFootData">IK の片足首情報</param>
         /// <param name="footHitInfo">足首の光線衝突情報</param>
         private void PlaceFoot(ref IKOneFootData ikOneFootData, RaycastHit footHitInfo)
         {
@@ -267,7 +267,7 @@ namespace Rigging.Demo.Characters
         /// <summary>
         /// 足首を回転させる。
         /// </summary>
-        /// <param name="ikOneFootData">IK の片足情報</param>
+        /// <param name="ikOneFootData">IK の片足首情報</param>
         /// <param name="footHitInfo">足首の光線衝突情報</param>
         private void RotateFoot(ref IKOneFootData ikOneFootData, RaycastHit footHitInfo)
         {

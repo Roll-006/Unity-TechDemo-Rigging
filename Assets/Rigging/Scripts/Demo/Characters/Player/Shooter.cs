@@ -198,7 +198,7 @@ namespace Rigging.Demo.Characters.Player
         {
             if (_reticleProvider == null) return;
             
-            if (playerMovement.IsMoving || cameraPivotMovement.InputMagnitude > 1f)
+            if (playerMovement.MoveData.IsMoving || cameraPivotMovement.InputMagnitude > 1f)
             {
                 _reticleProvider.SetEnlargeState(ReticleEnlargeState.Enlarge);
                 return;

@@ -16,6 +16,30 @@ namespace Rigging.Core
         /// </summary>
         public Camera OutputCamera => ActiveBrain?.OutputCamera;
 
+        public Vector3 ProjectedForward
+        {
+            get
+            {
+                if (OutputCamera == null) return Vector3.forward;
+            
+                var forward = OutputCamera.transform.forward;
+                forward.y = 0f;
+                return forward.normalized;
+            }
+        }
+        
+        public Vector3 ProjectedRight
+        {
+            get
+            {
+                if (OutputCamera == null) return Vector3.right;
+            
+                var right = OutputCamera.transform.right;
+                right.y = 0f;
+                return right.normalized;
+            }
+        }
+
         /// <summary>
         /// null チェック推奨
         /// </summary>
