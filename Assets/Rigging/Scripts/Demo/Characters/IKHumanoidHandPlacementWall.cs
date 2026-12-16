@@ -48,7 +48,12 @@ namespace Rigging.Demo.Characters
         [SerializeField, Min(0f)] private float validRayDegrees;
         [SerializeField, Range(0f, 1f)] private float distanceHandToWall;
         [SerializeField, Min(0f)] private float handTowardSpeed;
+        [SerializeField, Min(1f)] private float outOfRangeTowardScale;
         [SerializeField, Min(0f)] private float rotateSpeed;
+
+        private Transform Chest => animator.GetBoneTransform(HumanBodyBones.UpperChest);
+        private Vector3 ChestFront => Chest.TransformDirection(MathUtility.ConvertAxis(upperChestFront));
+        private Vector3 ChestUp => Chest.TransformDirection(MathUtility.ConvertAxis(upperChestUp));
         
         private readonly List<IKOneHandData> _hands = new();
         private IKOneHandData _rightHandData;
@@ -95,7 +100,14 @@ namespace Rigging.Demo.Characters
             foreach (var hand in _hands)
             {
                 var targetWeight = hand.WasSuccessful ? 1f : 0f;
-                hand.Weight = Mathf.MoveTowards(hand.Weight, targetWeight, handTowardSpeed * Time.deltaTime);
+                var diffDegrees = Vector3.SignedAngle((hand.CurrentHandPosition - Chest.position).normalized, ChestFront, ChestUp);
+                var scale = hand.IKGoal == AvatarIKGoal.LeftHand ? 
+                        diffDegrees <= validRayDegrees && diffDegrees > 0f ? 1f : outOfRangeTowardScale : 
+                        -diffDegrees >= validRayDegrees && diffDegrees < 0f ? 1f : outOfRangeTowardScale;
+                
+                hand.Weight = Mathf.MoveTowards(hand.Weight, targetWeight, handTowardSpeed * scale * Time.deltaTime);
+                
+                if (enableDebug) Debug.Log($"IKGoal: {hand.IKGoal}, Weight: {hand.Weight}, Scale: {scale}, DiffDegrees: {diffDegrees}");
 
                 animator.SetIKPositionWeight(hand.IKGoal, hand.Weight);
                 animator.SetIKRotationWeight(hand.IKGoal, hand.Weight);
@@ -196,13 +208,9 @@ namespace Rigging.Demo.Characters
                 }
                 
                 var origin = animator.GetBoneTransform(hand.ArmBoneData.UpperArm).position;
-                var chest = animator.GetBoneTransform(HumanBodyBones.UpperChest);
-                var chestFront = chest.TransformDirection(MathUtility.ConvertAxis(upperChestFront));
-                var chestUp = chest.TransformDirection(MathUtility.ConvertAxis(upperChestUp));
-                var diffDegrees = Mathf.Abs(Vector3.SignedAngle(_lastMoveDirection, chestFront, chestUp));
-                var direction = diffDegrees <= validRayDegrees ? 
+                var direction = Mathf.Abs(Vector3.SignedAngle(_lastMoveDirection, ChestFront, ChestUp)) <= validRayDegrees ? 
                     _lastMoveDirection : 
-                    Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -validRayDegrees : validRayDegrees, chestUp) * chestFront;
+                    Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -validRayDegrees : validRayDegrees, ChestUp) * ChestFront;
                 
                 hand.WasSuccessful = Physics.Raycast(origin, direction, out hand.HandHitInfo, hand.ArmBoneData.ArmLength, layerMask);
 
