@@ -1906,12 +1906,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1669632654}
     - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: useHand
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: placeTime
-      value: 0.5
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: enableDebug
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: rotateSpeed
@@ -1927,7 +1931,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: handTowardSpeed
-      value: 1.4
+      value: 1.6
       objectReference: {fileID: 0}
     - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: upperChestFront
@@ -1942,6 +1946,14 @@ PrefabInstance:
       value: 129
       objectReference: {fileID: 0}
     - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: leftHandPriority
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: rightHandPriority
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: wallTouchDetector
       value: 
       objectReference: {fileID: 1965311153}
@@ -1949,6 +1961,10 @@ PrefabInstance:
       propertyPath: _wallTouchDetector
       value: 
       objectReference: {fileID: 1965311153}
+    - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
+      propertyPath: distanceHandToWall
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 5241849588253093215, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 

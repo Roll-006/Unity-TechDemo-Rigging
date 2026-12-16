@@ -1,4 +1,4 @@
-using System;
+using System.Collections.Generic;
 using Rigging.Common;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -7,79 +7,63 @@ using Axis = Rigging.Common.Axis;
 namespace Rigging.Demo.Characters
 {
     /// <summary>
-    /// IK の片手首情報
-    /// </summary>
-    public struct IKOneHandData
-    {
-        public AvatarIKGoal IKGoal;
-        public HumanBodyBones UpperArm;
-        public HumanBodyBones LowerArm;
-        public HumanBodyBones Hand;
-        public Vector3 CurrentHandPosition;
-        public Quaternion CurrentHandRotation;
-        public Vector3 HandVelocity;
-        public RaycastHit HandHitInfo;
-        public float ArmLength;
-    }
-    
-    public enum HandType
-    {
-        LeftHand,
-        RightHand,
-    }
-    
-    /// <summary>
     /// 人型モデルの手首を IK により壁に設置させる。
     /// </summary>
     public class IKHumanoidHandPlacementWall : MonoBehaviour
     {
+        /// <summary>
+        /// IK の片手首情報
+        /// </summary>
+        private class IKOneHandData
+        {
+            public readonly AvatarIKGoal IKGoal;
+            public readonly int Priority;
+            public readonly ArmBoneData ArmBoneData;
+            public bool wasSuccessful;
+            public Vector3 CurrentHandPosition;
+            public Quaternion CurrentHandRotation;
+            public RaycastHit HandHitInfo;
+            public float Weight;
+
+            public IKOneHandData(AvatarIKGoal ikGoal, int priority, ArmBoneData armBoneData)
+            {
+                IKGoal = ikGoal;
+                Priority = priority;
+                ArmBoneData = armBoneData;
+            }
+        }
+        
         [SerializeField] private bool enableDebug;
         [SerializeField] private Animator animator;
         [SerializeField] private WallTouchDetector wallTouchDetector;
-        [SerializeField] private HandType useHand;
+        [SerializeField] private int leftHandPriority;
+        [SerializeField] private int rightHandPriority;
         [SerializeField] private LayerMask layerMask;
         [SerializeField, Min(0f)] private float placeTime;
         [NotKeyable, SerializeField] private Axis upperChestFront;
         [NotKeyable, SerializeField] private Axis upperChestUp;
         [SerializeField, Min(0f)] private float validRayDegrees;
+        [SerializeField, Range(0f, 1f)] private float distanceHandToWall;
         [SerializeField, Min(0f)] private float handTowardSpeed;
         [SerializeField, Min(0f)] private float rotateSpeed;
         
-        private IKOneHandData _handData;
+        private readonly List<IKOneHandData> _hands = new();
+        private IKOneHandData _rightHandData;
         private MoveData _moveData;
         private float _currentPlaceTime;
         private float _currentHandSmoothTime;
         private Vector3 _lastMoveDirection = Vector3.forward;
-        private bool _shouldHandIK;
-        private float _weight;
 
         private void Awake()
         {
             #if !UNITY_EDITOR
             enableDebug = false;
             #endif
-            
-            switch (useHand)
-            {
-                case HandType.LeftHand:
-                    _handData.IKGoal = AvatarIKGoal.LeftHand;
-                    _handData.UpperArm = HumanBodyBones.LeftUpperArm;
-                    _handData.LowerArm = HumanBodyBones.LeftLowerArm;
-                    _handData.Hand = HumanBodyBones.LeftHand;
-                    break;
-                
-                case HandType.RightHand:
-                    _handData.IKGoal = AvatarIKGoal.RightHand;
-                    _handData.UpperArm = HumanBodyBones.RightUpperArm;
-                    _handData.LowerArm = HumanBodyBones.RightLowerArm;
-                    _handData.Hand = HumanBodyBones.RightHand;
-                    break;
-            }
         }
 
         private void Start()
         {
-            _handData.ArmLength = GetArmLength();
+            InitializeIKHandData();
         }
 
         private void OnAnimatorIK(int layerIndex)
@@ -88,16 +72,16 @@ namespace Rigging.Demo.Characters
             {
                 _lastMoveDirection = _moveData.MoveDirection;
                 _currentPlaceTime = 0f;
-                _shouldHandIK = false;
+                foreach (var hand in _hands) hand.wasSuccessful = false;
             }
             else if (!wallTouchDetector.IsTouchWall)
             {
                 _currentPlaceTime = 0f;
-                _shouldHandIK = false;
+                foreach (var hand in _hands) hand.wasSuccessful = false;
             }
             else if (_currentPlaceTime >= placeTime)
             {
-                _shouldHandIK = false;
+                foreach (var hand in _hands) hand.wasSuccessful = false;
             }
             else
             {
@@ -105,24 +89,33 @@ namespace Rigging.Demo.Characters
                 CountPlaceTime();
             }
 
-            var targetWeight = _shouldHandIK ? 1f : 0f;
-            _weight = Mathf.MoveTowards(_weight, targetWeight, handTowardSpeed * Time.deltaTime);
-
-            animator.SetIKPositionWeight(_handData.IKGoal, _weight);
-            animator.SetIKRotationWeight(_handData.IKGoal, _weight);
-
-            if (_weight > Mathf.Epsilon)
+            foreach (var hand in _hands)
             {
-                animator.SetIKPosition(_handData.IKGoal, _handData.CurrentHandPosition);
-                animator.SetIKRotation(_handData.IKGoal, _handData.CurrentHandRotation);
+                var targetWeight = hand.wasSuccessful ? 1f : 0f;
+                hand.Weight = Mathf.MoveTowards(hand.Weight, targetWeight, handTowardSpeed * Time.deltaTime);
+
+                animator.SetIKPositionWeight(hand.IKGoal, hand.Weight);
+                animator.SetIKRotationWeight(hand.IKGoal, hand.Weight);
+                
+                if (hand.Weight > Mathf.Epsilon)
+                {
+                    animator.SetIKPosition(hand.IKGoal, hand.CurrentHandPosition);
+                    animator.SetIKRotation(hand.IKGoal, hand.CurrentHandRotation);
+                }
             }
         }
 
         private void OnDrawGizmos()
         {
             if (!enableDebug) return;
-            
-            Gizmos.DrawWireSphere(_handData.CurrentHandPosition, 0.1f);
+
+            foreach (var hand in _hands)
+            {
+                if (hand.wasSuccessful)
+                {
+                    Gizmos.DrawWireSphere(hand.CurrentHandPosition, 0.1f);
+                }
+            }
         }
 
         public void Initialize(MoveData moveData)
@@ -130,15 +123,35 @@ namespace Rigging.Demo.Characters
             _moveData = moveData;
         }
         
+        private void InitializeIKHandData()
+        {
+            if (animator.GetBoneTransform(HumanBodyBones.LeftHand) != null)
+            {
+                var armBoneData = new ArmBoneData(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand);
+                armBoneData.ArmLength = GetArmLength(armBoneData);
+                _hands.Add(new(AvatarIKGoal.LeftHand, leftHandPriority, armBoneData));
+            }
+            
+            if (animator.GetBoneTransform(HumanBodyBones.RightHand) != null)
+            {
+                var armBoneData = new ArmBoneData(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand);
+                armBoneData.ArmLength = GetArmLength(armBoneData);
+                _hands.Add(new(AvatarIKGoal.RightHand, rightHandPriority, armBoneData));
+            }
+            
+            _hands.Sort((a, b) => b.Priority.CompareTo(a.Priority));
+        }
+        
         /// <summary>
         /// 腕の長さを取得する。
         /// </summary>
+        /// <param name="armBoneData">腕のボーン情報</param>
         /// <returns>腕の長さ</returns>
-        private float GetArmLength()
+        private float GetArmLength(ArmBoneData armBoneData)
         {
-            var upperArmPosition = animator.GetBoneTransform(_handData.UpperArm).position;
-            var lowerArmPosition = animator.GetBoneTransform(_handData.LowerArm).position;
-            var handPosition = animator.GetBoneTransform(_handData.Hand).position;
+            var upperArmPosition = animator.GetBoneTransform(armBoneData.UpperArm).position;
+            var lowerArmPosition = animator.GetBoneTransform(armBoneData.LowerArm).position;
+            var handPosition = animator.GetBoneTransform(armBoneData.Hand).position;
             return Vector3.Distance(upperArmPosition, lowerArmPosition) + Vector3.Distance(lowerArmPosition, handPosition);
         }
 
@@ -147,36 +160,43 @@ namespace Rigging.Demo.Characters
         /// </summary>
         private void HandIK()
         {
-            var origin = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm).position;
-            var chest = animator.GetBoneTransform(HumanBodyBones.UpperChest);
-            var chestFront = chest.TransformDirection(MathUtility.ConvertAxis(upperChestFront));
-            var chestUp = chest.TransformDirection(MathUtility.ConvertAxis(upperChestUp));
-            var diffDegrees = Mathf.Abs(Vector3.SignedAngle(_lastMoveDirection, chestFront, chestUp));
-            var direction = diffDegrees <= validRayDegrees ? 
-                _lastMoveDirection : 
-                Quaternion.AngleAxis(useHand == HandType.LeftHand ? -validRayDegrees : validRayDegrees, chestUp) * chestFront;
-            
-            _shouldHandIK = Physics.Raycast(origin, direction, out _handData.HandHitInfo, _handData.ArmLength, layerMask);
-            
-            if (_shouldHandIK)
+            foreach (var hand in _hands)
             {
-                PlaceHand();
-                RotateHand();
+                var origin = animator.GetBoneTransform(hand.ArmBoneData.UpperArm).position;
+                var chest = animator.GetBoneTransform(HumanBodyBones.UpperChest);
+                var chestFront = chest.TransformDirection(MathUtility.ConvertAxis(upperChestFront));
+                var chestUp = chest.TransformDirection(MathUtility.ConvertAxis(upperChestUp));
+                var diffDegrees = Mathf.Abs(Vector3.SignedAngle(_lastMoveDirection, chestFront, chestUp));
+                var direction = diffDegrees <= validRayDegrees ? 
+                    _lastMoveDirection : 
+                    Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -validRayDegrees : validRayDegrees, chestUp) * chestFront;
+                
+                hand.wasSuccessful = Physics.Raycast(origin, direction, out hand.HandHitInfo, hand.ArmBoneData.ArmLength, layerMask);
+
+                if (enableDebug)
+                {
+                    Debug.Log($"IKGoal: {hand.IKGoal}, 成功したかどうか: {hand.wasSuccessful}");
+                }
+                
+                if (hand.wasSuccessful) break;
             }
             
-            if (enableDebug)
-            {
-                Debug.Log($"diffDegrees: {diffDegrees}");
-                Debug.DrawRay(origin, direction * _handData.ArmLength, Color.red);
-            }
+            PlaceHand();
+            RotateHand();
         }
-        
+
         /// <summary>
         /// 手首を設置する。
         /// </summary>
         private void PlaceHand()
         {
-            _handData.CurrentHandPosition = _handData.HandHitInfo.point;
+            foreach (var hand in _hands)
+            {
+                if (hand.wasSuccessful)
+                {
+                    hand.CurrentHandPosition = hand.HandHitInfo.point + hand.HandHitInfo.normal * distanceHandToWall;
+                }
+            }
         }
 
         /// <summary>
@@ -184,14 +204,25 @@ namespace Rigging.Demo.Characters
         /// </summary>
         private void RotateHand()
         {
-            _handData.CurrentHandRotation = Quaternion.LookRotation(animator.GetBoneTransform(_handData.Hand).eulerAngles, _handData.HandHitInfo.normal);
+            foreach (var hand in _hands)
+            {
+                if (hand.wasSuccessful)
+                {
+                    hand.CurrentHandRotation = Quaternion.FromToRotation(transform.up, hand.HandHitInfo.normal) * transform.rotation;
+                }
+            }
         }
 
         private void CountPlaceTime()
         {
-            if (_weight >= 1f - Mathf.Epsilon) _currentPlaceTime += Time.deltaTime;
-            
-            if (enableDebug) Debug.Log($"currentPlaceTime: {_currentPlaceTime}");
+            foreach (var hand in _hands)
+            {
+                if (hand.Weight >= 1f - Mathf.Epsilon)
+                {
+                    _currentPlaceTime += Time.deltaTime;
+                    break;
+                }
+            }
         }
     }
 }
