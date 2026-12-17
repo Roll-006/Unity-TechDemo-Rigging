@@ -97,9 +97,8 @@ namespace Rigging.Demo.Characters
 
             foreach (var hand in hands)
             {
-                var upperArm = animator.GetBoneTransform(hand.ArmBoneData.UpperArm);
                 var targetWeight = hand.WasSuccessful ? 1f : 0f;
-                var diffDegrees = Vector3.SignedAngle(GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmFront), (hand.HandHitInfo.point - upperArm.position).normalized, GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmUp));
+                var diffDegrees = Vector3.SignedAngle(ChestFront, (hand.HandHitInfo.point - Chest.position).normalized, ChestUp);
                 var scale = hand.IKGoal == AvatarIKGoal.LeftHand ? 
                         -diffDegrees <= validRayDegrees && -diffDegrees > 0f ? 1f : outOfRangeTowardScale : 
                         diffDegrees <= validRayDegrees && diffDegrees > 0f ? 1f : outOfRangeTowardScale;
@@ -184,11 +183,6 @@ namespace Rigging.Demo.Characters
             return Vector3.Distance(upperArmPosition, lowerArmPosition) + Vector3.Distance(lowerArmPosition, handPosition);
         }
 
-        private Vector3 GetBoneTransformDirection(HumanBodyBones humanBodyBone, Axis upperArmDirection)
-        {
-            return animator.GetBoneTransform(humanBodyBone).TransformDirection(MathUtility.ConvertAxis(upperArmDirection));
-        }
-
         /// <summary>
         /// HandIK を行う。
         /// </summary>
@@ -203,11 +197,11 @@ namespace Rigging.Demo.Characters
                 }
                 
                 var origin = animator.GetBoneTransform(hand.ArmBoneData.UpperArm).position;
-                var isValidAngle = Mathf.Abs(Vector3.SignedAngle(GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmFront), _lastMoveDirection.normalized, GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmUp))) <= validRayDegrees;
+                var isValidAngle = Mathf.Abs(Vector3.SignedAngle(ChestFront, _lastMoveDirection.normalized, ChestUp)) <= validRayDegrees;
                 var rotationDegrees = validRayDegrees - rotateOffset;
                 var direction = isValidAngle ? 
                     _lastMoveDirection.normalized : 
-                    Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -rotationDegrees : rotationDegrees, GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmUp)) * GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmFront);
+                    Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -rotationDegrees : rotationDegrees, ChestUp) * ChestFront;
                 
                 hand.WasSuccessful = Physics.Raycast(origin, direction, out hand.HandHitInfo, hand.ArmBoneData.ArmLength, layerMask);
 
