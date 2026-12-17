@@ -208,13 +208,19 @@ namespace Rigging.Demo.Characters
                 }
                 
                 var origin = animator.GetBoneTransform(hand.ArmBoneData.UpperArm).position;
-                var direction = Mathf.Abs(Vector3.SignedAngle(_lastMoveDirection, ChestFront, ChestUp)) <= validRayDegrees ? 
+                var isValidAngle = Mathf.Abs(Vector3.SignedAngle(_lastMoveDirection, ChestFront, ChestUp)) <= validRayDegrees;
+                var direction = isValidAngle ? 
                     _lastMoveDirection : 
                     Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -validRayDegrees : validRayDegrees, ChestUp) * ChestFront;
                 
                 hand.WasSuccessful = Physics.Raycast(origin, direction, out hand.HandHitInfo, hand.ArmBoneData.ArmLength, layerMask);
 
-                if (enableDebug) Debug.Log($"IKGoal: {hand.IKGoal}, 成功したかどうか: {hand.WasSuccessful}");
+                if (enableDebug)
+                {
+                    Debug.Log($"IKGoal: {hand.IKGoal}, 成功したかどうか: {hand.WasSuccessful}, LastMoveDirection: {_lastMoveDirection}");
+                    if (hand.WasSuccessful) Debug.DrawRay(origin, _lastMoveDirection.normalized * hand.ArmBoneData.ArmLength, Color.red);
+                    if (hand.WasSuccessful) Debug.DrawRay(origin, direction.normalized * hand.ArmBoneData.ArmLength, Color.green);
+                }
                 
                 if (hand.WasSuccessful) break;
             }
