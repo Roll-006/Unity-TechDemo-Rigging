@@ -1950,7 +1950,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: validRayDegrees
-      value: 85
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 4332616264797687807, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: layerMask.m_Bits

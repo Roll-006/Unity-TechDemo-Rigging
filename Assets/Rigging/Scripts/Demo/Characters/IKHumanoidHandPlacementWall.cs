@@ -100,10 +100,10 @@ namespace Rigging.Demo.Characters
             foreach (var hand in _hands)
             {
                 var targetWeight = hand.WasSuccessful ? 1f : 0f;
-                var diffDegrees = Vector3.SignedAngle((hand.CurrentHandPosition - Chest.position).normalized, ChestFront, ChestUp);
+                var diffDegrees = Vector3.SignedAngle(ChestFront, (hand.CurrentHandPosition - Chest.position).normalized, ChestUp);
                 var scale = hand.IKGoal == AvatarIKGoal.LeftHand ? 
-                        diffDegrees <= validRayDegrees && diffDegrees > 0f ? 1f : outOfRangeTowardScale : 
-                        -diffDegrees >= validRayDegrees && diffDegrees < 0f ? 1f : outOfRangeTowardScale;
+                        -diffDegrees <= validRayDegrees && -diffDegrees > 0f ? 1f : outOfRangeTowardScale : 
+                        diffDegrees <= validRayDegrees && diffDegrees > 0f ? 1f : outOfRangeTowardScale;
                 
                 hand.Weight = Mathf.MoveTowards(hand.Weight, targetWeight, handTowardSpeed * scale * Time.deltaTime);
                 
@@ -208,9 +208,9 @@ namespace Rigging.Demo.Characters
                 }
                 
                 var origin = animator.GetBoneTransform(hand.ArmBoneData.UpperArm).position;
-                var isValidAngle = Mathf.Abs(Vector3.SignedAngle(_lastMoveDirection, ChestFront, ChestUp)) <= validRayDegrees;
+                var isValidAngle = Mathf.Abs(Vector3.SignedAngle(ChestFront, _lastMoveDirection, ChestUp)) <= validRayDegrees;
                 var direction = isValidAngle ? 
-                    _lastMoveDirection : 
+                    _lastMoveDirection.normalized : 
                     Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -validRayDegrees : validRayDegrees, ChestUp) * ChestFront;
                 
                 hand.WasSuccessful = Physics.Raycast(origin, direction, out hand.HandHitInfo, hand.ArmBoneData.ArmLength, layerMask);
