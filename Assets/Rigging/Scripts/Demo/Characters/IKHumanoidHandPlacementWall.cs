@@ -1,8 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Rigging.Common;
 using UnityEngine;
-using UnityEngine.Animations;
 using Axis = Rigging.Common.Axis;
 
 namespace Rigging.Demo.Characters
@@ -15,47 +15,45 @@ namespace Rigging.Demo.Characters
         /// <summary>
         /// IK の片手首情報
         /// </summary>
+        [Serializable]
         private class IKOneHandData
         {
-            public readonly AvatarIKGoal IKGoal;
-            public readonly int Priority;
-            public readonly ArmBoneData ArmBoneData;
             public readonly Dictionary<object, bool> CanIKResources = new();
+            
+            [NonSerialized] public bool WasSuccessful;
+            [NonSerialized] public Vector3 CurrentHandPosition;
+            [NonSerialized] public Quaternion CurrentHandRotation;
+            [NonSerialized] public float Weight;
+            
             public bool CanIK => CanIKResources.Values.All(x => x);
-            public bool WasSuccessful;
-            public Vector3 CurrentHandPosition;
-            public Quaternion CurrentHandRotation;
+            
+            public AvatarIKGoal IKGoal;
+            public int Priority;
+            public ArmBoneData ArmBoneData;
+            public Axis UpperArmFront;
+            public Axis UpperArmUp;
             public RaycastHit HandHitInfo;
-            public float Weight;
-
-            public IKOneHandData(AvatarIKGoal ikGoal, int priority, ArmBoneData armBoneData)
-            {
-                IKGoal = ikGoal;
-                Priority = priority;
-                ArmBoneData = armBoneData;
-            }
         }
         
         [SerializeField] private bool enableDebug;
         [SerializeField] private Animator animator;
         [SerializeField] private WallTouchDetector wallTouchDetector;
-        [SerializeField] private int leftHandPriority;
-        [SerializeField] private int rightHandPriority;
         [SerializeField] private LayerMask layerMask;
+        [SerializeField] private Axis upperChestFront;
+        [SerializeField] private Axis upperChestUp;
         [SerializeField, Min(0f)] private float placeTime;
-        [NotKeyable, SerializeField] private Axis upperChestFront;
-        [NotKeyable, SerializeField] private Axis upperChestUp;
         [SerializeField, Min(0f)] private float validRayDegrees;
         [SerializeField, Range(0f, 1f)] private float distanceHandToWall;
         [SerializeField, Min(0f)] private float handTowardSpeed;
         [SerializeField, Min(1f)] private float outOfRangeTowardScale;
         [SerializeField, Min(0f)] private float rotateSpeed;
+        [SerializeField, Min(0f)] private float rotateOffset;
+        [SerializeField] private List<IKOneHandData> hands;
 
         private Transform Chest => animator.GetBoneTransform(HumanBodyBones.UpperChest);
         private Vector3 ChestFront => Chest.TransformDirection(MathUtility.ConvertAxis(upperChestFront));
         private Vector3 ChestUp => Chest.TransformDirection(MathUtility.ConvertAxis(upperChestUp));
         
-        private readonly List<IKOneHandData> _hands = new();
         private IKOneHandData _rightHandData;
         private MoveData _moveData;
         private float _currentPlaceTime;
@@ -80,16 +78,16 @@ namespace Rigging.Demo.Characters
             {
                 _lastMoveDirection = _moveData.MoveDirection;
                 _currentPlaceTime = 0f;
-                foreach (var hand in _hands) hand.WasSuccessful = false;
+                foreach (var hand in hands) hand.WasSuccessful = false;
             }
             else if (!wallTouchDetector.IsTouchWall)
             {
                 _currentPlaceTime = 0f;
-                foreach (var hand in _hands) hand.WasSuccessful = false;
+                foreach (var hand in hands) hand.WasSuccessful = false;
             }
             else if (_currentPlaceTime >= placeTime)
             {
-                foreach (var hand in _hands) hand.WasSuccessful = false;
+                foreach (var hand in hands) hand.WasSuccessful = false;
             }
             else
             {
@@ -97,10 +95,11 @@ namespace Rigging.Demo.Characters
                 CountPlaceTime();
             }
 
-            foreach (var hand in _hands)
+            foreach (var hand in hands)
             {
+                var upperArm = animator.GetBoneTransform(hand.ArmBoneData.UpperArm);
                 var targetWeight = hand.WasSuccessful ? 1f : 0f;
-                var diffDegrees = Vector3.SignedAngle(ChestFront, (hand.CurrentHandPosition - Chest.position).normalized, ChestUp);
+                var diffDegrees = Vector3.SignedAngle(GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmFront), (hand.HandHitInfo.point - upperArm.position).normalized, GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmUp));
                 var scale = hand.IKGoal == AvatarIKGoal.LeftHand ? 
                         -diffDegrees <= validRayDegrees && -diffDegrees > 0f ? 1f : outOfRangeTowardScale : 
                         diffDegrees <= validRayDegrees && diffDegrees > 0f ? 1f : outOfRangeTowardScale;
@@ -124,7 +123,7 @@ namespace Rigging.Demo.Characters
         {
             if (!enableDebug) return;
 
-            foreach (var hand in _hands)
+            foreach (var hand in hands)
             {
                 if (hand.WasSuccessful)
                 {
@@ -145,7 +144,7 @@ namespace Rigging.Demo.Characters
         /// <param name="notifier">通知者</param>
         public void CanIK(bool canIK, object notifier)
         {
-            foreach (var hand in _hands) hand.CanIKResources[notifier] = canIK;
+            foreach (var hand in hands) hand.CanIKResources[notifier] = canIK;
         }
 
         /// <summary>
@@ -156,7 +155,7 @@ namespace Rigging.Demo.Characters
         /// <param name="notifier">通知者</param>
         public void CanIK(bool canIK, AvatarIKGoal handIKGoal, object notifier)
         {
-            foreach (var hand in _hands)
+            foreach (var hand in hands)
             {
                 if (hand.IKGoal == handIKGoal) hand.CanIKResources[notifier] = canIK;
             }
@@ -164,21 +163,12 @@ namespace Rigging.Demo.Characters
         
         private void InitializeIKHandData()
         {
-            if (animator.GetBoneTransform(HumanBodyBones.LeftHand) != null)
+            foreach (var hand in hands)
             {
-                var armBoneData = new ArmBoneData(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand);
-                armBoneData.ArmLength = GetArmLength(armBoneData);
-                _hands.Add(new(AvatarIKGoal.LeftHand, leftHandPriority, armBoneData));
+                hand.ArmBoneData.ArmLength = GetArmLength(hand.ArmBoneData);
             }
             
-            if (animator.GetBoneTransform(HumanBodyBones.RightHand) != null)
-            {
-                var armBoneData = new ArmBoneData(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand);
-                armBoneData.ArmLength = GetArmLength(armBoneData);
-                _hands.Add(new(AvatarIKGoal.RightHand, rightHandPriority, armBoneData));
-            }
-            
-            _hands.Sort((a, b) => b.Priority.CompareTo(a.Priority));
+            hands.Sort((a, b) => b.Priority.CompareTo(a.Priority));
         }
         
         /// <summary>
@@ -194,12 +184,17 @@ namespace Rigging.Demo.Characters
             return Vector3.Distance(upperArmPosition, lowerArmPosition) + Vector3.Distance(lowerArmPosition, handPosition);
         }
 
+        private Vector3 GetBoneTransformDirection(HumanBodyBones humanBodyBone, Axis upperArmDirection)
+        {
+            return animator.GetBoneTransform(humanBodyBone).TransformDirection(MathUtility.ConvertAxis(upperArmDirection));
+        }
+
         /// <summary>
         /// HandIK を行う。
         /// </summary>
         private void HandIK()
         {
-            foreach (var hand in _hands)
+            foreach (var hand in hands)
             {
                 if (!hand.CanIK)
                 {
@@ -208,16 +203,20 @@ namespace Rigging.Demo.Characters
                 }
                 
                 var origin = animator.GetBoneTransform(hand.ArmBoneData.UpperArm).position;
-                var isValidAngle = Mathf.Abs(Vector3.SignedAngle(ChestFront, _lastMoveDirection, ChestUp)) <= validRayDegrees;
+                var isValidAngle = Mathf.Abs(Vector3.SignedAngle(GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmFront), _lastMoveDirection.normalized, GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmUp))) <= validRayDegrees;
+                var rotationDegrees = validRayDegrees - rotateOffset;
                 var direction = isValidAngle ? 
                     _lastMoveDirection.normalized : 
-                    Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -validRayDegrees : validRayDegrees, ChestUp) * ChestFront;
+                    Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -rotationDegrees : rotationDegrees, GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmUp)) * GetBoneTransformDirection(hand.ArmBoneData.UpperArm, hand.UpperArmFront);
                 
                 hand.WasSuccessful = Physics.Raycast(origin, direction, out hand.HandHitInfo, hand.ArmBoneData.ArmLength, layerMask);
 
                 if (enableDebug)
                 {
-                    Debug.Log($"IKGoal: {hand.IKGoal}, 成功したかどうか: {hand.WasSuccessful}, LastMoveDirection: {_lastMoveDirection}");
+                    Debug.Log($"IKGoal: {hand.IKGoal}\n" +
+                              $"成功したかどうか: {hand.WasSuccessful}");
+                    
+                    Debug.DrawRay(origin, direction.normalized * hand.ArmBoneData.ArmLength, Color.white);
                     if (hand.WasSuccessful) Debug.DrawRay(origin, _lastMoveDirection.normalized * hand.ArmBoneData.ArmLength, Color.red);
                     if (hand.WasSuccessful) Debug.DrawRay(origin, direction.normalized * hand.ArmBoneData.ArmLength, Color.green);
                 }
@@ -234,7 +233,7 @@ namespace Rigging.Demo.Characters
         /// </summary>
         private void PlaceHand()
         {
-            foreach (var hand in _hands)
+            foreach (var hand in hands)
             {
                 if (hand.WasSuccessful)
                 {
@@ -248,7 +247,7 @@ namespace Rigging.Demo.Characters
         /// </summary>
         private void RotateHand()
         {
-            foreach (var hand in _hands)
+            foreach (var hand in hands)
             {
                 if (hand.WasSuccessful)
                 {
@@ -259,7 +258,7 @@ namespace Rigging.Demo.Characters
 
         private void CountPlaceTime()
         {
-            foreach (var hand in _hands)
+            foreach (var hand in hands)
             {
                 if (hand.Weight >= 1f - Mathf.Epsilon)
                 {
