@@ -51,8 +51,6 @@ namespace Rigging.Demo.Characters
         [SerializeField] private List<IKOneHandData> hands;
 
         private Transform Chest => animator.GetBoneTransform(HumanBodyBones.UpperChest);
-        private Vector3 ChestFront => Chest.TransformDirection(MathUtility.ConvertAxis(upperChestFront));
-        private Vector3 ChestUp => Chest.TransformDirection(MathUtility.ConvertAxis(upperChestUp));
         
         private IKOneHandData _rightHandData;
         private MoveData _moveData;
@@ -98,7 +96,7 @@ namespace Rigging.Demo.Characters
             foreach (var hand in hands)
             {
                 var targetWeight = hand.WasSuccessful ? 1f : 0f;
-                var diffDegrees = Vector3.SignedAngle(ChestFront, (hand.HandHitInfo.point - Chest.position).normalized, ChestUp);
+                var diffDegrees = Vector3.SignedAngle(transform.forward, (hand.HandHitInfo.point - Chest.position).normalized, transform.up);
                 var scale = hand.IKGoal == AvatarIKGoal.LeftHand ? 
                         -diffDegrees <= validRayDegrees && -diffDegrees > 0f ? 1f : outOfRangeTowardScale : 
                         diffDegrees <= validRayDegrees && diffDegrees > 0f ? 1f : outOfRangeTowardScale;
@@ -197,22 +195,44 @@ namespace Rigging.Demo.Characters
                 }
                 
                 var origin = animator.GetBoneTransform(hand.ArmBoneData.UpperArm).position;
-                var isValidAngle = Mathf.Abs(Vector3.SignedAngle(ChestFront, _lastMoveDirection.normalized, ChestUp)) <= validRayDegrees;
-                var rotationDegrees = validRayDegrees - rotateOffset;
-                var direction = isValidAngle ? 
-                    _lastMoveDirection.normalized : 
-                    Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -rotationDegrees : rotationDegrees, ChestUp) * ChestFront;
-                
-                hand.WasSuccessful = Physics.Raycast(origin, direction, out hand.HandHitInfo, hand.ArmBoneData.ArmLength, layerMask);
 
                 if (enableDebug)
                 {
-                    Debug.Log($"IKGoal: {hand.IKGoal}\n" +
-                              $"成功したかどうか: {hand.WasSuccessful}");
-                    
-                    Debug.DrawRay(origin, direction.normalized * hand.ArmBoneData.ArmLength, Color.white);
-                    if (hand.WasSuccessful) Debug.DrawRay(origin, _lastMoveDirection.normalized * hand.ArmBoneData.ArmLength, Color.red);
-                    if (hand.WasSuccessful) Debug.DrawRay(origin, direction.normalized * hand.ArmBoneData.ArmLength, Color.green);
+                    Debug.DrawRay(origin, _lastMoveDirection.normalized * hand.ArmBoneData.ArmLength, Color.red);
+                    Debug.Log($"LastMoveDirection: {_lastMoveDirection}");
+                }
+                
+                // 腕の回転に依存して設置位置を生成しないように、胸で角度制限を計算する
+                if (Physics.Raycast(origin, _lastMoveDirection, out hand.HandHitInfo, hand.ArmBoneData.ArmLength, layerMask))
+                {
+                    var chestToHitPoint = (hand.HandHitInfo.point - Chest.position).normalized;
+                    var isValidAngle = Mathf.Abs(Vector3.SignedAngle(transform.forward, chestToHitPoint, transform.up)) <= validRayDegrees;
+                    var rotationDegrees = validRayDegrees - rotateOffset;
+
+                    if (isValidAngle)
+                    {
+                        hand.WasSuccessful = true;
+                        
+                        if (enableDebug) Debug.DrawRay(origin, _lastMoveDirection.normalized * hand.ArmBoneData.ArmLength, Color.green);
+                    }
+                    else
+                    {
+                        var direction = Quaternion.AngleAxis(hand.IKGoal == AvatarIKGoal.LeftHand ? -rotationDegrees : rotationDegrees, transform.up) * transform.forward;
+                        
+                        if (enableDebug) Debug.DrawRay(Chest.position, direction * hand.ArmBoneData.ArmLength, Color.yellow);
+                        
+                        if (Physics.Raycast(Chest.position, direction, out var chestHitInfo, hand.ArmBoneData.ArmLength * 2f, layerMask))
+                        {
+                            var armPosition = animator.GetBoneTransform(hand.ArmBoneData.UpperArm).position;
+                            hand.WasSuccessful = Physics.Raycast(origin, chestHitInfo.point - armPosition, out hand.HandHitInfo, hand.ArmBoneData.ArmLength, layerMask);
+                            
+                            if (enableDebug) Debug.DrawRay(origin, (chestHitInfo.point - armPosition).normalized * hand.ArmBoneData.ArmLength, Color.green);
+                        }
+                    }
+                }
+                else
+                {
+                    hand.WasSuccessful = false;
                 }
                 
                 if (hand.WasSuccessful) break;
