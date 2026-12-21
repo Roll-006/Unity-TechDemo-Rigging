@@ -6,5 +6,6 @@ namespace Rigging.Demo.Characters
     {
         public Vector3 MoveDirection;
         public bool IsMoving => MoveDirection.sqrMagnitude > Mathf.Epsilon;
+        public bool WillStopMovement;
     }
 }

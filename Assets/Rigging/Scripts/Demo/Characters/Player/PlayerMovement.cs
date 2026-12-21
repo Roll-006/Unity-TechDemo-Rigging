@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using Rigging.Core;
+﻿using Rigging.Core;
 using Rigging.Common;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,7 +14,7 @@ namespace Rigging.Demo.Characters.Player
         [SerializeField] private InputActionReference crouchAction;
         [SerializeField] private Animator animator;
         [SerializeField] private new Rigidbody rigidbody;
-        [SerializeField] private WallTouchDetector _wallTouchDetector;
+        [SerializeField] private WallTouchDetector wallTouchDetector;
         [SerializeField] private float towardSpeed;
         [SerializeField] private WallStopMovementData wallStopMovementData;
 
@@ -56,6 +55,14 @@ namespace Rigging.Demo.Characters.Player
             UpdateMoveDirection();
             UpdateAnimatorParameters();
         }
+
+        private void LateUpdate()
+        {
+            var velocityMagnitude = rigidbody.linearVelocity.magnitude;
+            var direction = WallStopMovementCalculator.StopMovement(wallStopMovementData, transform.position, MoveData.MoveDirection, velocityMagnitude, velocityMagnitude * wallStopMovementData.RayScale, enableDebug);
+            MoveData.WillStopMovement = direction.sqrMagnitude <= Mathf.Epsilon;
+        }
+
 
         private void OnActionTriggered(InputAction.CallbackContext context)
         {
@@ -124,10 +131,12 @@ namespace Rigging.Demo.Characters.Player
             var targetMoveDirection = cameraManager.ProjectedRight * _inputAxis.x + cameraManager.ProjectedForward * _inputAxis.y;
             targetMoveDirection = Vector3.ClampMagnitude(targetMoveDirection, 1f);
             
-            if (_wallTouchDetector.IsTouchWall) WallStopMovementCalculator.StopMovement(wallStopMovementData, transform.position, ref targetMoveDirection, enableDebug);
+            if (wallTouchDetector.IsTouchWall)
+            {
+                targetMoveDirection = WallStopMovementCalculator.StopMovement(wallStopMovementData, transform.position, targetMoveDirection, 1f, 0f, false);
+            }
             
             MoveData.MoveDirection = Vector3.MoveTowards(MoveData.MoveDirection, targetMoveDirection, towardSpeed * Time.deltaTime);
-            
             _localMoveDirection = transform.InverseTransformDirection(MoveData.MoveDirection);
         }
 

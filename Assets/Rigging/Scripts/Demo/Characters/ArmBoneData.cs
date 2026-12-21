@@ -9,9 +9,10 @@ namespace Rigging.Demo.Characters
     [Serializable]
     public struct ArmBoneData
     {
+        [NonSerialized] public float ArmLength;
+        
         public HumanBodyBones UpperArm;
         public HumanBodyBones LowerArm;
         public HumanBodyBones Hand;
-        [NonSerialized] public float ArmLength;
     }
 }
