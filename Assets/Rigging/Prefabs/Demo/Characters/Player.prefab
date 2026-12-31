@@ -1241,6 +1241,9 @@ PrefabInstance:
       addedObject: {fileID: 3013723064189833041}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 4564682550338333221}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 8851300468419097096}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 517dd5808e697b4419bdc53950350b6d, type: 3}
       insertIndex: -1
@@ -1570,9 +1573,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2
+  m_Height: 1.7
   m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Center: {x: 0, y: 0.85, z: 0}
 --- !u!114 &6142588371188399168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1762,6 +1765,21 @@ MonoBehaviour:
   effectiveLayers:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &4564682550338333221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6894470543546107092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9df7763e746d484c9dd141ea185254e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rigging::Rigging.Demo.Characters.WallTouchDetector
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 129
 --- !u!114 &8851300468419097096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1800,11 +1818,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Rigging::Rigging.Demo.Characters.IKHumanoidArmPlacementWall
   enableDebug: 1
-  useHand: 0
   animator: {fileID: 145777745517364244}
+  rigidbody: {fileID: 4410108411832374052}
+  wallTouchDetector: {fileID: 4564682550338333221}
   layerMask:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 129
+  upperChestFront: 4
+  upperChestUp: 2
+  placeTime: 1
+  maxInwardPlaceDegrees: 0
+  maxOutwardPlaceDegrees: 75
+  maxInwardRayDegrees: -10
+  maxOutwardRayDegrees: 110
+  distanceHandToWall: 0.05
+  reachOutExtraRayLength: 4
+  weightTowardSpeed: 1.6
+  outOfRangeWeightTowardScale: 3
+  targetPlaceSpeed: 10
+  rotateOffset: 3
+  priorityCompareGrace: 0.2
+  hands:
+  - IKGoal: 2
+    ArmBoneData:
+      UpperArm: 13
+      LowerArm: 15
+      Hand: 17
+    UpperArmFront: 0
+    UpperArmUp: 3
+  - IKGoal: 3
+    ArmBoneData:
+      UpperArm: 14
+      LowerArm: 16
+      Hand: 18
+    UpperArmFront: 1
+    UpperArmUp: 3
 --- !u!114 &8744046751771125862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1824,12 +1872,13 @@ MonoBehaviour:
   crouchAction: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   animator: {fileID: 145777745517364244}
   rigidbody: {fileID: 4410108411832374052}
+  wallTouchDetector: {fileID: 4564682550338333221}
   towardSpeed: 4
   wallStopMovementData:
     RayOffset: 0.5
     CastRadius: 0.3
-    RayLength: 1
     ContactDistance: 0.55
+    RayScale: 0.4
     LayerMask:
       serializedVersion: 2
       m_Bits: 129
@@ -1888,6 +1937,7 @@ MonoBehaviour:
   weaponHolder: {fileID: 5286044153528273230}
   playerMovement: {fileID: 8744046751771125862}
   cameraPivotMovement: {fileID: 0}
+  handPlacementWall: {fileID: 4332616264797687807}
   gripPivot: {fileID: 634774319089298478}
   aimTrigger: {fileID: 2990940900379771316}
   spine2Pivot: {fileID: 8353929034275076428}
@@ -1906,6 +1956,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rigging.Demo.Player.WeaponHolder
   animator: {fileID: 145777745517364244}
+  handPlacementWall: {fileID: 4332616264797687807}
   aimTarget: {fileID: 0}
   rightHandGripPivot: {fileID: 634774319089298478}
   leftHandRigHint: {fileID: 2588794766946198554}
