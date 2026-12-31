@@ -1882,9 +1882,9 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1552531042066527616, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
-      propertyPath: cameraPivotMovement
+      propertyPath: shareAxis
       value: 
-      objectReference: {fileID: 1669632654}
+      objectReference: {fileID: 1669632652}
     - target: {fileID: 5241849588253093215, guid: f39e9c2e062c6bd46a3bded0692f6a0f, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
