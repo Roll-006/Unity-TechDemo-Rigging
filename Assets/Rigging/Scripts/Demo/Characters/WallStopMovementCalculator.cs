@@ -1,47 +1,35 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Rigging.Demo.Characters
 {
-    [Serializable]
-    public struct WallStopMovementData
-    {
-        [Min(0f)] public float RayOffset;
-        [Min(0f)] public float CastRadius;
-        [Min(1f)] public float RayLength;
-        [Min(0f)] public float ContactDistance;
-        public LayerMask LayerMask;
-        [Min(0f)] public float StopDegrees;
-    }
-
     public static class WallStopMovementCalculator
     {
         private const int kMaxIterations = 3;
         
-        public static void StopMovement(WallStopMovementData data, Vector3 position, ref Vector3 targetMoveDirection, bool enableDebug)
+        public static Vector3 StopMovement(WallStopMovementData data, Vector3 position, Vector3 moveDirection, float rayLength, float offset, bool enableDebug)
         {
-            if (targetMoveDirection.sqrMagnitude <= Mathf.Epsilon) return;
+            if (moveDirection.sqrMagnitude <= Mathf.Epsilon) return Vector3.zero;
 
-            var target = targetMoveDirection;
+            var targetDirection = moveDirection;
             var origin = position + Vector3.up * data.RayOffset;
-            var castLength = data.RayLength + data.CastRadius;
+            var castLength = rayLength + data.CastRadius;
             
             for (int i = 0; i < kMaxIterations; i++)
             {
-                var normalizedTarget = target.normalized;
-                var castOrigin = origin - normalizedTarget * data.CastRadius;
+                var normalizedTargetDirection = targetDirection.normalized;
+                var castOrigin = origin - normalizedTargetDirection * data.CastRadius;
                 
                 // 衝突していない場合はそのまま移動
-                if (!Physics.SphereCast(castOrigin, data.CastRadius, normalizedTarget, out var hitInfo, castLength, data.LayerMask, QueryTriggerInteraction.Ignore))
+                if (!Physics.SphereCast(castOrigin, data.CastRadius, normalizedTargetDirection, out var hitInfo, castLength, data.LayerMask, QueryTriggerInteraction.Ignore))
                 {
-                    if (enableDebug) Debug.DrawRay(origin, normalizedTarget * data.RayLength, Color.green);
+                    if (enableDebug) Debug.DrawRay(origin, normalizedTargetDirection * rayLength, Color.green);
                     
-                    return;
+                    return moveDirection;
                 }
 
                 var normal = hitInfo.normal;
                 normal.y = 0f;
-                if (normal.sqrMagnitude <= Mathf.Epsilon) return;
+                if (normal.sqrMagnitude <= Mathf.Epsilon) return moveDirection;
                 normal.Normalize();
 
                 // キャラ中心から壁面までの水平距離
@@ -50,29 +38,24 @@ namespace Rigging.Demo.Characters
                 var wallDistance = Vector3.Dot(toCenter, normal);
 
                 // まだ接触していない壁は無視
-                if (wallDistance > data.ContactDistance)
+                if (wallDistance > data.ContactDistance + offset)
                 {
-                    if (enableDebug) Debug.DrawRay(origin, normalizedTarget * data.RayLength, Color.yellow);
+                    if (enableDebug) Debug.DrawRay(origin, normalizedTargetDirection * rayLength, Color.yellow);
                     
-                    return;
+                    return moveDirection;
                 }
 
-                if (enableDebug) Debug.DrawRay(origin, normalizedTarget * data.RayLength, Color.red);
+                if (enableDebug) Debug.DrawRay(origin, normalizedTargetDirection * rayLength, Color.red);
                 
                 // ほぼ正面なら停止させる
-                var diffDegrees = 180f - Vector3.Angle(normalizedTarget, normal);
-                if (diffDegrees < data.StopDegrees)
-                {
-                    targetMoveDirection = Vector3.zero;
-                    return;
-                }
+                var diffDegrees = 180f - Vector3.Angle(normalizedTargetDirection, normal);
+                if (diffDegrees < data.StopDegrees) return Vector3.zero;
 
                 // 仮ベクトルを接触している壁に沿ってスライドさせ、再判定する
-                target = Vector3.ProjectOnPlane(target, normal);
+                targetDirection = Vector3.ProjectOnPlane(targetDirection, normal);
             }
 
-            targetMoveDirection = Vector3.zero;
-            return;
+            return Vector3.zero;
         }
     }
 }

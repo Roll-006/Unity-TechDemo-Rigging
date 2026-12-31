@@ -23,6 +23,7 @@ namespace Rigging.Demo.Characters.Player
         [SerializeField] private WeaponHolder weaponHolder;
         [SerializeField] private PlayerMovement playerMovement;
         [SerializeField] private CameraPivotMovement cameraPivotMovement;
+        [SerializeField] private IKHumanoidHandPlacementWall handPlacementWall;
         [SerializeField] private Transform gripPivot;
         [SerializeField] private Transform aimTrigger;
         [SerializeField] private Transform spine2Pivot;
@@ -77,6 +78,11 @@ namespace Rigging.Demo.Characters.Player
             IsAiming
                 .Where(isAiming => isAiming)
                 .Subscribe(InitializeReticle)
+                .AddTo(this);
+            
+            IsAiming
+                .Select(isAiming => !isAiming)
+                .Subscribe(canIK => handPlacementWall.CanIK(canIK, IsAiming))
                 .AddTo(this);
         }
         

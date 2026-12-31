@@ -1,4 +1,5 @@
-﻿using Rigging.Core;
+﻿using System;
+using Rigging.Core;
 using Rigging.Common;
 using System.Collections.Generic;
 using R3;
@@ -12,6 +13,7 @@ namespace Rigging.Demo.Characters.Player
     public class WeaponHolder : MonoBehaviour
     {
         [SerializeField] private Animator animator;
+        [SerializeField] private IKHumanoidHandPlacementWall handPlacementWall;
         [SerializeField] private Transform aimTarget;
         [SerializeField] private Transform rightHandGripPivot;
         [SerializeField] private Transform leftHandRigHint;
@@ -50,6 +52,15 @@ namespace Rigging.Demo.Characters.Player
             Debugger.ValidateSerializeField(rightHandGripPivot, this);
             Debugger.ValidateSerializeField(leftHandRigHint, this);
             Debugger.ValidateSerializeField(leftHandRigTarget, this);
+        }
+
+        private void Start()
+        {
+            EquippedWeaponInstanceChanged
+                .Skip(1)
+                .Select(weapon => weapon == null)
+                .Subscribe(canIK => handPlacementWall.CanIK(canIK, AvatarIKGoal.RightHand, EquippedWeaponInstanceChanged))
+                .AddTo(this);
         }
 
         private void Update()
