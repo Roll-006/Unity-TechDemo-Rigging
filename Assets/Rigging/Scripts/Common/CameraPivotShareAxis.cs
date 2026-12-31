@@ -5,8 +5,9 @@ namespace Rigging.Common
     public class CameraPivotShareAxis : MonoBehaviour
     {
         public Vector2 Axis { get; private set; }
+        public Vector2 Input { get; private set; }
         public Vector2 Noise { get; private set; }
-
+        
         public void SetNoise(Vector2 noise)
         {
             Noise = noise;
@@ -14,7 +15,8 @@ namespace Rigging.Common
         
         public void AddInput(Vector2 input)
         {
-            Axis += input;
+            Input = input;
+            Axis += Input;
         }
         
         public void ApplyLimit(CameraPivotLimitData limitData)

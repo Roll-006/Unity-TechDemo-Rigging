@@ -7,12 +7,14 @@ namespace Rigging.Demo.Characters.Player
     public class LowerBodyTurn : MonoBehaviour
     {
         [SerializeField] private Animator animator;
-        [SerializeField] private CameraPivotMovement cameraPivotMovement;
+        [SerializeField] private CameraPivotShareAxis shareAxis;
         [SerializeField] private PlayerFacing playerFacing;
         [SerializeField] private float turnSpeedMultiplier;
         [SerializeField] private float towardSpeed;
 
-        private float TurnSpeed => Mathf.Abs(cameraPivotMovement.Input.x) * turnSpeedMultiplier;
+        private float CameraInputSizeX => Mathf.Abs(shareAxis.Input.x);
+        private bool IsMovingCamera => CameraInputSizeX > Mathf.Epsilon;
+        private float TurnSpeed => CameraInputSizeX * turnSpeedMultiplier;
         
         private MoveData _moveData;
         private int _lowerBodyTurnLayerIndex;
@@ -39,14 +41,14 @@ namespace Rigging.Demo.Characters.Player
         private void UpdateAnimatorParameters()
         {
             animator.SetFloat(AnimatorParameters.TurnSpeed, TurnSpeed);
-            animator.SetFloat(AnimatorParameters.CameraMoveDirectionX, cameraPivotMovement.Input.x);
+            animator.SetFloat(AnimatorParameters.CameraMoveDirectionX, shareAxis.Input.x);
         }
         
         private bool IsActiveLayer()
         {
             if (_moveData.IsMoving) return false;
             if (!playerFacing.IsSyncCameraForward) return false;
-            if (!cameraPivotMovement.IsMoving) return false;
+            if (!IsMovingCamera) return false;
 
             return true;
         }

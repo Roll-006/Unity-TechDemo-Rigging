@@ -1817,7 +1817,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b74de6715f994196816f8bbfe2a3d625, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Rigging::Rigging.Demo.Characters.IKHumanoidArmPlacementWall
-  enableDebug: 1
+  enableDebug: 0
   animator: {fileID: 145777745517364244}
   rigidbody: {fileID: 4410108411832374052}
   wallTouchDetector: {fileID: 4564682550338333221}
@@ -1910,10 +1910,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Riggin.Demo.Player.LowerBodyTurn
   animator: {fileID: 145777745517364244}
-  cameraPivotMovement: {fileID: 0}
+  shareAxis: {fileID: 0}
   playerFacing: {fileID: 1724535611957470226}
-  turnSpeedMultiplier: 0.67
-  towardSpeed: 1
+  turnSpeedMultiplier: 1.3
+  towardSpeed: 2.5
 --- !u!114 &5322086283071475904
 MonoBehaviour:
   m_ObjectHideFlags: 0
